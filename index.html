@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_34.html -->
+<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_35.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
 <script src="./index_files/xlsx.full.min.js.download"></script>
@@ -46,7 +46,9 @@ details.note[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 .inp{flex:1;min-width:150px;margin-bottom:10px}
 .inp.sm{max-width:200px}
 .inp label{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:4px}
-.inp input,.inp select,.selbox{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+.inp input,.inp select,.inp textarea,.selbox{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+.inp textarea{font-family:inherit;resize:vertical;min-height:70px;line-height:1.5}
+.inp textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,78,121,.1)}
 .inp input:focus,.inp select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,78,121,.1)}
 .sec{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);font-weight:800;margin:14px 0 6px;border-top:1px dashed #e4e9f0;padding-top:12px}
 .sec:first-child{border-top:none;padding-top:0}
@@ -88,6 +90,9 @@ details.note[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 .privnote{margin-top:8px;padding:9px 13px;border-radius:9px;background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #7c3aed;color:#4c1d95;font-size:12.5px;line-height:1.5}
 .privname{font-size:12px;font-weight:700;color:var(--navy);margin-top:2px}
 .privnum{font-size:11px;color:var(--mute)}
+.casebadges{margin-top:3px;display:flex;gap:5px;flex-wrap:wrap}
+.casebadge{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;text-decoration:none;white-space:nowrap}
+.casebadge.notes{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;cursor:help}
 .surglegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 12px}
 .leg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink)}
 .leg i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
@@ -197,7 +202,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="soc">Egyptian Society of Cardiothoracic Surgery · ESCTS</div>
    <h1>National Cardiac Surgery Registry</h1>
    <p>Modular multi-centre data-collection instrument for adult and congenital cardiac surgery, under the auspices of the ESCTS. Each patient is identified by Egyptian National ID; selecting a patient's procedures deploys the matching detailed forms and builds one unified record. Data stays on this device until you export the backup JSON file by email to a national coordinator.</p>
-   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.2</span>
+   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.3</span>
   </div>
  </div>
 </header>
@@ -316,7 +321,14 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="inp sm"><label>Hospital number</label><input id="priv_hospnum" placeholder="e.g. 2026/1184"></div>
   <div class="inp"><label>Patient name</label><input id="priv_name" placeholder="for your own identification only"></div>
  </div>
- <div class="privnote">🔒 These three fields are <b>optional</b> and exist only to help you recognise your own patients. They are stored on this device, shown in your records table, and are <b>never included in the Excel export or the JSON backup sent to the national coordinator</b>. Use “Private backup (with names)” in section 10 if you want a personal copy that keeps them.</div>
+ <div class="row">
+  <div class="inp"><label>Link to case images <span style="font-weight:400;color:var(--mute)">— angiogram, echo, theatre photos</span></label><input id="priv_link" type="url" placeholder="paste a OneDrive / Google Drive / Dropbox folder link"></div>
+  <div class="inp sm" style="display:flex;align-items:flex-end"><button type="button" class="btn sm alt" style="width:100%" onclick="openPrivLink()">↗ Open link</button></div>
+ </div>
+ <div class="row">
+  <div class="inp"><label>Case notes <span style="font-weight:400;color:var(--mute)">— free text: teaching points, technical detail, follow-up</span></label><textarea id="priv_notes" rows="3" placeholder="e.g. heavily calcified annulus — 21 mm bioprosthesis with posterior root enlargement; LIMA to a 1.25 mm diffusely diseased LAD after endarterectomy…"></textarea></div>
+ </div>
+ <div class="privnote">🔒 These fields are <b>optional</b> and exist only for your own use — to recognise your patients and keep notes and images against a case. They are stored on this device, shown in your records table, and are <b>never included in the Excel export or the JSON backup sent to the national coordinator</b>. Use “Private backup (with names)” in section 10 if you want a personal copy that keeps them.</div>
 
  <div class="row" style="margin-top:8px">
   <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()" max="2026-07-23"></div>
@@ -377,7 +389,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   </div>
  </div>
  <div class="note-inline">EuroSCORE II also uses <b>age</b> and <b>sex</b> (from the identifier above), <b>operative priority</b> (section 3), <b>weight of the intervention</b> and <b>surgery on the thoracic aorta</b> (both taken automatically from the procedures you tick below).</div>
- <div class="s3lock" id="s4msg" style="display: none;">🔒 Complete the preoperative risk factors to unlock the procedure section — still needed: <b>previous stent(s)</b>.</div>
+ <div class="s3lock" id="s4msg" style="display:none"></div>
 </div>
 
 <div class="card gated gated2 locked" id="card_proc">
@@ -610,7 +622,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="field"><label class="fl">Coming off bypass <span class="reqf">*</span></label>
     <select id="o_wean" onchange="weanChange()"><option value="">— select —</option><option value="Easy weaning">Easy weaning</option><option value="High inotropes">Needed high inotropes</option><option value="IABP">Needed IABP</option><option value="Failure">Failure to come off bypass</option></select></div>
   </div>
-  <div class="s3lock" id="dotnote" style="display: none; background: rgb(253, 242, 242); border-color: rgb(240, 196, 196); color: rgb(138, 28, 28);">⚠ Recorded as <b>died on table</b>. Outcome status, ventilation time, ICU stay and discharge date have been set automatically, and postoperative morbidity is not applicable.</div>
+  <div class="s3lock" id="dotnote" style="display:none;background:#fdf2f2;border-color:#f0c4c4;color:#8a1c1c"></div>
   <div class="warnbox" id="btxcwarn" style="display:none"></div>
  </div>
  <div class="sec">Discharge from theatre</div>
@@ -641,9 +653,9 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="inp sm" id="oc_timingwrap" style="display: none;"><label>Death timing</label><select id="oc_timing"><option value="">—</option><option value="In-hospital">In-hospital (same admission)</option><option value="Within 30 days">Within 30 days</option><option value="Both">Both</option></select></div>
   <div class="inp" id="oc_causewrap" style="display: none;"><label>Main cause of death</label><select id="oc_cause"><option value="">—</option><option>Cardiac / low cardiac output</option><option>Bleeding / tamponade</option><option>Multi-organ failure / sepsis</option><option>Neurological / stroke</option><option>Respiratory failure</option><option>Renal failure</option><option>Sudden / arrhythmia</option><option>Other</option></select></div>
  </div>
- <div class="s3lock" id="s7msg" style="display: none;">🔒 Record the outcome <b>status (Alive / Died)</b> to enable saving.</div>
+ <div class="s3lock" id="s7msg" style="display:none"></div>
  <div class="note-inline">You may <b>save</b> as soon as you record the status (<b>Alive</b>, <b>Died</b>, or <b>Died on table</b>). Any outcome fields left blank are fine — the record will be flagged <b>“complete file”</b> next to it in the records table (section 8) until every field here is filled.</div>
- <div id="morbwrap" class="">
+ <div id="morbwrap">
  <div class="sec">Major postoperative morbidity</div>
  <div class="grid3">
   <div class="field"><label class="fl">Re-exploration for bleeding</label><span class="yn"><label><input type="radio" name="m_reexp" id="m_reexp_yes" value="yes">Yes</label><label><input type="radio" name="m_reexp" id="m_reexp_no" value="no">No</label></span></div>
@@ -660,7 +672,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="field"><label class="fl">Return to theatre (any cause)</label><span class="yn"><label><input type="radio" name="m_rtt" id="m_rtt_yes" value="yes">Yes</label><label><input type="radio" name="m_rtt" id="m_rtt_no" value="no">No</label></span></div>
  </div>
  </div>
- <div class="s3lock" id="morbdimnote" style="display: none;">Not applicable — the patient died on the table (failure to come off bypass), so postoperative morbidity is not recorded.</div>
+ <div class="s3lock" id="morbdimnote" style="display:none">Not applicable — the patient died on the table (failure to come off bypass), so postoperative morbidity is not recorded.</div>
  <div class="sec">Resource use</div>
  <div class="grid3">
   <div class="field"><label class="fl">Ventilation (hours)</label><input type="number" min="0" max="2000" class="narrow" id="r_vent" placeholder="e.g. 8"></div>
@@ -680,9 +692,9 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
 <div class="card">
  <h2><span class="n">8</span> Collected operations — <span class="count" id="count">8</span></h2>
- <div class="tablewrap" id="tblwrap" style="max-height: 248px;"><table id="tbl"><thead><tr>
+ <div class="tablewrap" id="tblwrap" style="max-height: 270px;"><table id="tbl"><thead><tr>
    <th class="l">ID</th><th>Age</th><th>Sex</th><th>Date</th><th>Surgeon</th><th class="l">Procedures</th><th>Outcome</th><th>Cause</th><th></th>
- </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳1d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Test Test</div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳4d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳8d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳9d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳18d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
+ </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳1d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Test Test</div><div class="casebadges"><a class="casebadge" href="https://1drv.ms/f/c/7a7a51df449d5bfa/IgAG3IoPqqD8TaLpoOvxwoJpAZJbZExAGfj3lSTh_LDiAIY?e=iq5zRz" target="_blank" rel="noopener" title="Open the case images" onclick="event.stopPropagation()">📎 images</a><span class="casebadge notes" title="Testing the text box.">📝 notes</span></div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳4d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳8d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳9d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳18d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
  <div class="warnbox">⚠ Before exporting: make sure every patient is at least 30 days past surgery, and that anyone who died within 30 days has been updated. Click any ID to edit its record; still-inside-30-days operations are flagged ⏳.</div>
 </div>
 
@@ -775,7 +787,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <footer>
- <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.2 · Research tool, not a substitute for clinical judgement.<br>
+ <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.3 · Research tool, not a substitute for clinical judgement.<br>
  Demographics are derived from the Egyptian National ID structure (century · year · month · day · governorate · sex). Data are stored only in this browser until exported. No patient names are collected.
 </footer>
 
@@ -844,6 +856,7 @@ function gyn(name){return gr(name)==="yes";}
 var renalManual=false;
 function yn(b){return b?"Yes":"No";}
 function esc(s){return String(s==null?"":s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
+function escAttr(s){return String(s==null?"":s).replace(/[<>&"']/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c];});}
 function uid(){return "R"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
 /* ---- governorate codes (Egyptian NID) ---- */
@@ -1389,6 +1402,23 @@ function losCalc(){
  if(out)out.textContent = days===""? "discharge before operation" : days+" day"+(days==="1"?"":"s");
  gateSections();
 }
+function openPrivLink(){
+ var u=gv("priv_link");
+ if(!u){alert("Paste a link to the case folder first.");return;}
+ if(!/^https?:\/\//i.test(u)){alert("The link should start with http:// or https:// — copy it from OneDrive, Google Drive or Dropbox.");return;}
+ window.open(u,"_blank","noopener");
+}
+function privBadges(r){
+ if(!r.priv)return "";
+ var out="";
+ if(r.priv.link&&/^https?:\/\//i.test(r.priv.link))
+  out+="<a class='casebadge' href=\""+escAttr(r.priv.link)+"\" target='_blank' rel='noopener' title='Open the case images' onclick='event.stopPropagation()'>\uD83D\uDCCE images</a>";
+ if(r.priv.notes){
+  var t=String(r.priv.notes); if(t.length>400)t=t.slice(0,400)+"\u2026";
+  out+="<span class='casebadge notes' title=\""+escAttr(t)+"\">\uD83D\uDCDD notes</span>";
+ }
+ return out?"<div class='casebadges'>"+out+"</div>":"";
+}
 function isDOT(){ return gv("oc_status")==="DOT"; }
 function weanChange(){
  var failed=gv("o_wean")==="Failure";
@@ -1465,7 +1495,7 @@ function updateOutcomeNote(){
 
 /* ---- form snapshot / restore (generic, for edit) ---- */
 function entryControls(){
- var all=$("mode_entry").querySelectorAll("input,select");
+ var all=$("mode_entry").querySelectorAll("input,select,textarea");
  var out=[];
  for(var i=0;i<all.length;i++){var id=all[i].id;if(!id)continue;
   if(/^c_/.test(id)||/^s_/.test(id)||/^h_/.test(id))continue; // skip centre + surgeon/hospital-adder fields
@@ -1510,7 +1540,7 @@ function collect(){
   rid: editRid||uid(),
   centre_name:gv("c_name"), centre_loc:gv("c_loc"), centre_code:gv("c_code"), centre_period:gv("c_period"),
   id_type:gv("id_type"), pid:pid,
-  priv:{hospital:gv("priv_hospital"),hospnum:gv("priv_hospnum"),name:gv("priv_name")},
+  priv:{hospital:gv("priv_hospital"),hospnum:gv("priv_hospnum"),name:gv("priv_name"),link:gv("priv_link"),notes:gv("priv_notes")},
   dob:dob?fmtDate(dob):"", age:ageY, sex:sex, gov: isEgyptian()?(parseNID(gv("nid")).gov||""):"",
   op_date:opv, surgeon:gv("op_surgeon")||"Anonymous", urgency:gv("urgency"),
   approach:gv("op_approach"), height:gnum("p_height"), weight:gnum("p_weight"),
@@ -1645,7 +1675,7 @@ function renderTable(){
  sorted.forEach(function(r){
   var tr=document.createElement("tr");
   var died=r.outcome.status==="Died";
-  tr.innerHTML="<td class='l' style='cursor:pointer' title='Click to edit' onclick=\"editRecord('"+r.rid+"')\"><span style='text-decoration:underline dotted'>"+esc(r.pid)+"</span>"+((r.priv&&r.priv.name)?"<div class='privname'>"+esc(r.priv.name)+"</div>":"")+((r.priv&&r.priv.hospnum)?"<div class='privnum'>"+esc(r.priv.hospnum)+"</div>":"")+"</td>"+
+  tr.innerHTML="<td class='l' style='cursor:pointer' title='Click to edit' onclick=\"editRecord('"+r.rid+"')\"><span style='text-decoration:underline dotted'>"+esc(r.pid)+"</span>"+((r.priv&&r.priv.name)?"<div class='privname'>"+esc(r.priv.name)+"</div>":"")+((r.priv&&r.priv.hospnum)?"<div class='privnum'>"+esc(r.priv.hospnum)+"</div>":"")+privBadges(r)+"</td>"+
    "<td>"+(r.age===""?"—":r.age)+"</td><td>"+(r.sex||"—")+"</td><td>"+esc(r.op_date||"—")+"</td><td>"+esc(r.surgeon)+"</td>"+
    "<td class='l'>"+procTags(r)+(outcomeComplete(r)?"":" <span class='incomplete-badge' title='Outcome section not fully filled — open this record and complete it'>⚠ complete file</span>")+"</td>"+
    "<td style='color:"+(died?"#b03030":"#2a7d46")+";font-weight:700'>"+r.outcome.status+fuFlag(r)+"</td>"+
@@ -1681,7 +1711,8 @@ function clearForm(keepMsg){
   if(el.type==="checkbox"){el.checked=false;}
   else if(el.type==="radio"){el.checked=false;}
   else if(el.tagName==="SELECT"){el.selectedIndex=0;}
-  else if(el.type==="number"||el.type==="text"||el.type==="date"){el.value="";}
+  else if(el.tagName==="TEXTAREA"){el.value="";}
+  else if(el.type==="number"||el.type==="text"||el.type==="date"||el.type==="url"){el.value="";}
  });
  $("id_type").value="egyptian";
  if($("cb_grafts"))$("cb_grafts").innerHTML=""; if($("cb_arterial_calc"))$("cb_arterial_calc").innerHTML="";
@@ -1876,7 +1907,7 @@ function exportXLSX(){
 function csvFrom(rows){return rows.map(function(row){return row.map(function(s){s=String(s==null?"":s);return '"'+s.replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");}
 function exportCSV(){if(!data.length){alert("No operations entered yet.");return;}download(new Blob([csvFrom(flatMatrix(data))],{type:"text/csv;charset=utf-8;"}),"CardiacRegistry_"+safeName()+"_"+new Date().toISOString().slice(0,10)+".csv");afterExport("CSV file");}
 /* the three local-identification fields never leave this device in a coordinator file */
-var PRIV_KEYS=["priv_hospital","priv_hospnum","priv_name"];
+var PRIV_KEYS=["priv_hospital","priv_hospnum","priv_name","priv_link","priv_notes"];
 function stripPrivate(list){
  return list.map(function(r){
   var c=JSON.parse(JSON.stringify(r));
