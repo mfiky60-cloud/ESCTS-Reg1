@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_32.html -->
+<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_33.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
 <script src="./index_files/xlsx.full.min.js.download"></script>
@@ -70,6 +70,7 @@ details.note[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 .s3lock{margin-top:12px;padding:10px 14px;border-radius:10px;background:#fff7ed;border:1px solid #f3d9b8;color:#9a3412;font-size:13px;font-weight:600}
 .gated{transition:opacity .2s}
 .gated.locked{opacity:.42;pointer-events:none;filter:grayscale(.35);user-select:none}
+.dimmed{opacity:.42;pointer-events:none;filter:grayscale(.35);user-select:none}
 .yn{display:inline-flex;gap:6px;flex:0 0 auto}
 .yn label{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--mute);cursor:pointer;padding:4px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;user-select:none}
 .yn input{accent-color:var(--brand);margin:0;cursor:pointer}
@@ -196,7 +197,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="soc">Egyptian Society of Cardiothoracic Surgery · ESCTS</div>
    <h1>National Cardiac Surgery Registry</h1>
    <p>Modular multi-centre data-collection instrument for adult and congenital cardiac surgery, under the auspices of the ESCTS. Each patient is identified by Egyptian National ID; selecting a patient's procedures deploys the matching detailed forms and builds one unified record. Data stays on this device until you export the backup JSON file by email to a national coordinator.</p>
-   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.1</span>
+   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.2</span>
   </div>
  </div>
 </header>
@@ -604,7 +605,18 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="grid3">
    <div class="field"><label class="fl">Intraoperative blood products <span class="reqf">*</span></label><span class="yn"><label><input type="radio" name="o_blood" id="o_blood_yes" value="yes">Yes</label><label><input type="radio" name="o_blood" id="o_blood_no" value="no">No</label></span></div>
   </div>
+  <div class="sec">Coming off bypass</div>
+  <div class="grid3">
+   <div class="field"><label class="fl">Coming off bypass <span class="reqf">*</span></label>
+    <select id="o_wean" onchange="weanChange()"><option value="">— select —</option><option value="Easy weaning">Easy weaning</option><option value="High inotropes">Needed high inotropes</option><option value="IABP">Needed IABP</option><option value="Failure">Failure to come off bypass</option></select></div>
+  </div>
+  <div class="s3lock" id="dotnote" style="display:none;background:#fdf2f2;border-color:#f0c4c4;color:#8a1c1c"></div>
   <div class="warnbox" id="btxcwarn" style="display:none"></div>
+ </div>
+ <div class="sec">Discharge from theatre</div>
+ <div class="grid3">
+  <div class="field"><label class="fl">Chest at end of operation <span class="reqf">*</span></label>
+   <select id="o_chest"><option value="">— select —</option><option value="Closed chest">Closed chest</option><option value="Open chest">Open chest</option></select></div>
  </div>
 </div>
 
@@ -625,12 +637,13 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   </div>
  </div>
  <div class="row">
-  <div class="inp sm"><label>Status <span class="req">*</span></label><select id="oc_status" onchange="statusToggle()"><option value="">— select —</option><option value="Alive">Alive</option><option value="Died">Died (in-hospital / ≤30 days)</option></select></div>
+  <div class="inp sm"><label>Status <span class="req">*</span></label><select id="oc_status" onchange="statusToggle()"><option value="">— select —</option><option value="Alive">Alive</option><option value="Died">Died (in-hospital / ≤30 days)</option><option value="DOT">Died on table (failed to come off bypass)</option></select></div>
   <div class="inp sm" id="oc_timingwrap" style="display: none;"><label>Death timing</label><select id="oc_timing"><option value="">—</option><option value="In-hospital">In-hospital (same admission)</option><option value="Within 30 days">Within 30 days</option><option value="Both">Both</option></select></div>
   <div class="inp" id="oc_causewrap" style="display: none;"><label>Main cause of death</label><select id="oc_cause"><option value="">—</option><option>Cardiac / low cardiac output</option><option>Bleeding / tamponade</option><option>Multi-organ failure / sepsis</option><option>Neurological / stroke</option><option>Respiratory failure</option><option>Renal failure</option><option>Sudden / arrhythmia</option><option>Other</option></select></div>
  </div>
  <div class="s3lock" id="s7msg" style="display:none"></div>
- <div class="note-inline">You may <b>save</b> as soon as you record <b>Alive</b> or <b>Died</b>. Any outcome fields left blank are fine — the record will be flagged <b>“complete file”</b> next to it in the records table (section 8) until every field here is filled.</div>
+ <div class="note-inline">You may <b>save</b> as soon as you record the status (<b>Alive</b>, <b>Died</b>, or <b>Died on table</b>). Any outcome fields left blank are fine — the record will be flagged <b>“complete file”</b> next to it in the records table (section 8) until every field here is filled.</div>
+ <div id="morbwrap">
  <div class="sec">Major postoperative morbidity</div>
  <div class="grid3">
   <div class="field"><label class="fl">Re-exploration for bleeding</label><span class="yn"><label><input type="radio" name="m_reexp" id="m_reexp_yes" value="yes">Yes</label><label><input type="radio" name="m_reexp" id="m_reexp_no" value="no">No</label></span></div>
@@ -638,13 +651,16 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="field"><label class="fl">Postoperative psychosis</label><span class="yn"><label><input type="radio" name="m_psych" id="m_psych_yes" value="yes">Yes</label><label><input type="radio" name="m_psych" id="m_psych_no" value="no">No</label></span></div>
   <div class="field"><label class="fl">New stroke</label><span class="yn"><label><input type="radio" name="m_stroke" id="m_stroke_yes" value="yes">Yes</label><label><input type="radio" name="m_stroke" id="m_stroke_no" value="no">No</label></span></div>
   <div class="field"><label class="fl">New renal failure / dialysis</label><span class="yn"><label><input type="radio" name="m_renal" id="m_renal_yes" value="yes">Yes</label><label><input type="radio" name="m_renal" id="m_renal_no" value="no">No</label></span></div>
-  <div class="field"><label class="fl">Prolonged ventilation (&gt;24h)</label><span class="yn"><label><input type="radio" name="m_vent" id="m_vent_yes" value="yes">Yes</label><label><input type="radio" name="m_vent" id="m_vent_no" value="no">No</label></span></div>
+  <div class="field"><label class="fl">Prolonged ventilation (&gt;24h)</label><span class="yn"><label><input type="radio" name="m_vent" id="m_vent_yes" value="yes" onchange="ventReasonToggle()">Yes</label><label><input type="radio" name="m_vent" id="m_vent_no" value="no" onchange="ventReasonToggle()">No</label></span></div>
+  <div class="field" id="ventreasonwrap" style="display:none"><label class="fl">Reason for prolonged ventilation <span class="reqf">*</span></label><select id="m_vent_reason" onchange="gateSections()"><option value="">— select —</option><option>Neurological</option><option>Bleeding</option><option>Respiratory</option><option>Cardiac</option></select></div>
   <div class="field"><label class="fl">Deep sternal wound infection</label><span class="yn"><label><input type="radio" name="m_dswi" id="m_dswi_yes" value="yes">Yes</label><label><input type="radio" name="m_dswi" id="m_dswi_no" value="no">No</label></span></div>
   <div class="field"><label class="fl">New atrial fibrillation</label><span class="yn"><label><input type="radio" name="m_af" id="m_af_yes" value="yes">Yes</label><label><input type="radio" name="m_af" id="m_af_no" value="no">No</label></span></div>
   <div class="field"><label class="fl">IABP / ECMO postop</label><span class="yn"><label><input type="radio" name="m_mcs" id="m_mcs_yes" value="yes">Yes</label><label><input type="radio" name="m_mcs" id="m_mcs_no" value="no">No</label></span></div>
   <div class="field"><label class="fl">Sepsis / septicaemia</label><span class="yn"><label><input type="radio" name="m_sepsis" id="m_sepsis_yes" value="yes">Yes</label><label><input type="radio" name="m_sepsis" id="m_sepsis_no" value="no">No</label></span></div>
   <div class="field"><label class="fl">Return to theatre (any cause)</label><span class="yn"><label><input type="radio" name="m_rtt" id="m_rtt_yes" value="yes">Yes</label><label><input type="radio" name="m_rtt" id="m_rtt_no" value="no">No</label></span></div>
  </div>
+ </div>
+ <div class="s3lock" id="morbdimnote" style="display:none">Not applicable — the patient died on the table (failure to come off bypass), so postoperative morbidity is not recorded.</div>
  <div class="sec">Resource use</div>
  <div class="grid3">
   <div class="field"><label class="fl">Ventilation (hours)</label><input type="number" min="0" max="2000" class="narrow" id="r_vent" placeholder="e.g. 8"></div>
@@ -759,7 +775,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <footer>
- <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.1 · Research tool, not a substitute for clinical judgement.<br>
+ <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.2 · Research tool, not a substitute for clinical judgement.<br>
  Demographics are derived from the Egyptian National ID structure (century · year · month · day · governorate · sex). Data are stored only in this browser until exported. No patient names are collected.
 </footer>
 
@@ -1192,8 +1208,10 @@ function s5Missing(){
  return m;
 }
 function bypassMissing(){
- if(!isOnPump()) return []; // off-pump: section 6 not required
  var m=[];
+ if(!gv("o_chest")) m.push(["o_chest","discharge from theatre (chest closed / open)"]);
+ if(!isOnPump()) return m; // off-pump: only the chest question applies
+ if(!gv("o_wean")) m.push(["o_wean","coming off bypass"]);
  [["o_art_cann","arterial cannulation"],["o_ven_cann","venous cannulation"],["o_cp_route","cardioplegia route"],["o_cp_temp","cardioplegia temperature"],["o_cp_kind","cardioplegia kind"],["o_cpbtime","bypass time"],["o_xclamp","cross-clamp time"],["o_lowtemp","lowest temperature"]].forEach(function(f){if(!gv(f[0]))m.push(f);});
  if(!gr("o_blood")) m.push(["o_blood_yes","blood products"]);
  if(arrestNeeded()){ if(!gv("o_arrest_min"))m.push(["o_arrest_min","circulatory arrest time"]); if(!gv("o_cerebral"))m.push(["o_cerebral","cerebral perfusion"]); }
@@ -1371,18 +1389,53 @@ function losCalc(){
  if(out)out.textContent = days===""? "discharge before operation" : days+" day"+(days==="1"?"":"s");
  gateSections();
 }
+function isDOT(){ return gv("oc_status")==="DOT"; }
+function weanChange(){
+ var failed=gv("o_wean")==="Failure";
+ if(failed){
+  if($("oc_status"))$("oc_status").value="DOT";
+  if($("oc_timing")&&!gv("oc_timing"))$("oc_timing").value="In-hospital";
+  if($("r_vent"))$("r_vent").value="0";
+  if($("r_icu"))$("r_icu").value="0";
+  if($("r_discharge")&&gv("op_date"))$("r_discharge").value=gv("op_date");
+ } else if(gv("oc_status")==="DOT"){
+  // weaning changed away from failure — undo what was filled in automatically
+  $("oc_status").value="";
+  if($("oc_timing"))$("oc_timing").value="";
+  ["r_vent","r_icu","r_discharge"].forEach(function(id){var e=$(id);if(e)e.value="";});
+ }
+ statusToggle(); losCalc(); gateSections();
+}
+function ventReasonToggle(){
+ var show = gr("m_vent")==="yes" && !isDOT();
+ var w=$("ventreasonwrap"); if(w)w.style.display=show?"":"none";
+ if(!show && $("m_vent_reason")) $("m_vent_reason").value="";
+ gateSections();
+}
 function statusToggle(){
- var died=gv("oc_status")==="Died";
+ var st=gv("oc_status"), died=(st==="Died"||st==="DOT"), dot=(st==="DOT");
  $("oc_timingwrap").style.display=died?"block":"none";
  $("oc_causewrap").style.display=died?"block":"none";
+ var mw=$("morbwrap"); if(mw)mw.classList.toggle("dimmed",dot);
+ var mn=$("morbdimnote"); if(mn)mn.style.display=dot?"block":"none";
+ var dn=$("dotnote");
+ if(dn){ if(dot&&gv("o_wean")==="Failure"){dn.style.display="block";dn.innerHTML="⚠ Recorded as <b>died on table</b>. Outcome status, ventilation time, ICU stay and discharge date have been set automatically, and postoperative morbidity is not applicable.";} else {dn.style.display="none";} }
+ var show = gr("m_vent")==="yes" && !dot;
+ var w=$("ventreasonwrap"); if(w)w.style.display=show?"":"none";
+ if(!show && $("m_vent_reason")) $("m_vent_reason").value="";
 }
 /* is every field in the outcome section filled? (status alone is enough to SAVE; this drives the "complete file" flag) */
 function outcomeComplete(r){
  if(!r.outcome||!r.outcome.status) return false;
+ var _dot=(r.outcome.status==="DOT");
  if(r.outcome.status==="Died" && (!r.outcome.timing||!r.outcome.cause)) return false;
- var mk=["reexp","delayed","psych","stroke","renal","vent","dswi","af","mcs","sepsis","rtt"];
- if(!r.morb) return false;
- for(var i=0;i<mk.length;i++){ var v=r.morb[mk[i]]; if(v===""||v==null) return false; }
+ if(_dot && !r.outcome.cause) return false;
+ if(!_dot){
+  var mk=["reexp","delayed","psych","stroke","renal","vent","dswi","af","mcs","sepsis","rtt"];
+  if(!r.morb) return false;
+  for(var i=0;i<mk.length;i++){ var v=r.morb[mk[i]]; if(v===""||v==null) return false; }
+  if(r.morb.vent==="yes" && !r.morb.vent_reason) return false;
+ }
  if(!r.res || r.res.vent===""||r.res.vent==null || r.res.icu===""||r.res.icu==null || !r.res.discharge) return false;
  return true;
 }
@@ -1391,7 +1444,10 @@ function outcomeFormMissing(){
  var m=[];
  if(!gv("oc_status")) m.push("status (Alive / Died)");
  if(gv("oc_status")==="Died"){ if(!gv("oc_timing"))m.push("death timing"); if(!gv("oc_cause"))m.push("cause of death"); }
- [["m_reexp","re-exploration for bleeding"],["m_delayed","delayed recovery"],["m_psych","postoperative psychosis"],["m_stroke","new stroke"],["m_renal","new renal failure"],["m_vent","prolonged ventilation"],["m_dswi","deep sternal infection"],["m_af","new AF"],["m_mcs","IABP / ECMO"],["m_sepsis","sepsis"],["m_rtt","return to theatre"]].forEach(function(f){ if(!gr(f[0])) m.push(f[1]); });
+ if(isDOT()&&!gv("oc_cause")) m.push("cause of death");
+ // died on table: postoperative morbidity is not applicable
+ if(!isDOT()) [["m_reexp","re-exploration for bleeding"],["m_delayed","delayed recovery"],["m_psych","postoperative psychosis"],["m_stroke","new stroke"],["m_renal","new renal failure"],["m_vent","prolonged ventilation"],["m_dswi","deep sternal infection"],["m_af","new AF"],["m_mcs","IABP / ECMO"],["m_sepsis","sepsis"],["m_rtt","return to theatre"]].forEach(function(f){ if(!gr(f[0])) m.push(f[1]); });
+ if(gr("m_vent")==="yes" && !isDOT() && !gv("m_vent_reason")) m.push("reason for prolonged ventilation");
  if(!gv("r_vent")) m.push("ventilation hours");
  if(!gv("r_icu")) m.push("ICU stay (days)");
  if(!gv("r_discharge")) m.push("date of discharge");
@@ -1465,9 +1521,10 @@ function collect(){
   procs:{valve:gc("use_valve"),cabg:gc("use_cabg"),aortic:gc("use_aortic"),cong:gc("use_cong")},
   op:{pump:gr("op_pump"),cpb:isOnPump(),arrest_needed:gr("op_arrest"),cpbtime:gnum("o_cpbtime"),xclamp:gnum("o_xclamp"),lowtemp:gnum("o_lowtemp"),
    art_cann:gv("o_art_cann"),ven_cann:gv("o_ven_cann"),arrest_min:gnum("o_arrest_min"),cerebral:gv("o_cerebral"),
-   cp_route:gv("o_cp_route"),cp_temp:gv("o_cp_temp"),cp_kind:gv("o_cp_kind"),blood:gyn("o_blood")},
+   cp_route:gv("o_cp_route"),cp_temp:gv("o_cp_temp"),cp_kind:gv("o_cp_kind"),blood:gyn("o_blood"),
+   wean:gv("o_wean"),chest:gv("o_chest")},
   outcome:{status:gv("oc_status"),timing:gv("oc_timing"),cause:gv("oc_cause")},
-  morb:{reexp:gr("m_reexp"),delayed:gr("m_delayed"),psych:gr("m_psych"),stroke:gr("m_stroke"),renal:gr("m_renal"),vent:gr("m_vent"),dswi:gr("m_dswi"),af:gr("m_af"),mcs:gr("m_mcs"),sepsis:gr("m_sepsis"),rtt:gr("m_rtt")},
+  morb:{reexp:gr("m_reexp"),delayed:gr("m_delayed"),psych:gr("m_psych"),stroke:gr("m_stroke"),renal:gr("m_renal"),vent:gr("m_vent"),dswi:gr("m_dswi"),af:gr("m_af"),mcs:gr("m_mcs"),sepsis:gr("m_sepsis"),rtt:gr("m_rtt"),vent_reason:gv("m_vent_reason")},
   res:{vent:gnum("r_vent"),icu:gnum("r_icu"),discharge:gv("r_discharge"),los:gnum("r_los")},
   valve:null,cabg:null,aortic:null,cong:null,
   raw:snapshotForm()
@@ -1635,7 +1692,7 @@ function clearForm(keepMsg){
 }
 
 /* ================= dashboards ================= */
-function isDeath(r){return r.outcome&&r.outcome.status==="Died";}
+function isDeath(r){return !!(r.outcome&&(r.outcome.status==="Died"||r.outcome.status==="DOT"));}
 function aggregate(list){
  var a={n:list.length,deaths:0,proc:{valve:{n:0,d:0},cabg:{n:0,d:0},aortic:{n:0,d:0},cong:{n:0,d:0}},combos:{},bySurg:{},bySurgCombo:{},byCentre:{},patients:{}};
  list.forEach(function(r){
@@ -1749,10 +1806,10 @@ var FLAT=[
  ["cabg_technique",function(r){return V(r,"cabg.tech");}],["left_main",function(r){return V(r,"cabg.lm");}],["vessels_affected",function(r){return V(r,"cabg.vessels");}],["complete_revasc",function(r){return V(r,"cabg.complete");}],["n_distal_anastomoses",function(r){return V(r,"cabg.ngrafts");}],["grafts_detail",function(r){return graftSummary(r);}],["lima_used",function(r){return V(r,"cabg.lima");}],["rima_used",function(r){return V(r,"cabg.rima");}],["radial_used",function(r){return V(r,"cabg.radial");}],["saphenous_used",function(r){return V(r,"cabg.svg");}],["total_arterial",function(r){return V(r,"cabg.arterial");}],["iabp_preop",function(r){return V(r,"cabg.iabp_pre");}],["iabp_postop",function(r){return V(r,"cabg.iabp_post");}],
  ["aortic_pathology",function(r){return V(r,"aortic.path");}],["aortic_root",function(r){return V(r,"aortic.s_root");}],["aortic_ascending",function(r){return V(r,"aortic.s_asc");}],["aortic_arch",function(r){return V(r,"aortic.s_arch");}],["aortic_descending",function(r){return V(r,"aortic.s_desc");}],["aortic_root_procedure",function(r){return V(r,"aortic.proc");}],["arch_procedure",function(r){return V(r,"aortic.arch");}],["circulatory_arrest_needed",function(r){return V(r,"op.arrest_needed");}],["cerebral_perfusion",function(r){return V(r,"op.cerebral");}],["circulatory_arrest_min",function(r){return V(r,"op.arrest_min");}],
  ["cong_defect",function(r){return V(r,"cong.defect");}],["cong_associated",function(r){return V(r,"cong.assoc");}],["cong_age_group",function(r){return V(r,"cong.agegrp");}],["cong_syndrome",function(r){return V(r,"cong.syndrome");}],["cong_strategy",function(r){return V(r,"cong.strategy");}],["cong_procedure",function(r){return V(r,"cong.proc");}],["cong_stat_category",function(r){return V(r,"cong.stat");}],
- ["on_pump",function(r){return V(r,"op.pump");}],["circulatory_arrest_needed",function(r){return V(r,"op.arrest_needed");}],["cpb_used",function(r){return V(r,"op.cpb");}],["cpb_time_min",function(r){return V(r,"op.cpbtime");}],["crossclamp_min",function(r){return V(r,"op.xclamp");}],["bypass_lowest_temp_c",function(r){return V(r,"op.lowtemp");}],["arterial_cannulation",function(r){return V(r,"op.art_cann");}],["venous_cannulation",function(r){return V(r,"op.ven_cann");}],["cardioplegia_route",function(r){return V(r,"op.cp_route");}],["cardioplegia_temp",function(r){return V(r,"op.cp_temp");}],["cardioplegia_kind",function(r){return V(r,"op.cp_kind");}],["intraop_blood",function(r){return V(r,"op.blood");}],
+ ["on_pump",function(r){return V(r,"op.pump");}],["circulatory_arrest_needed",function(r){return V(r,"op.arrest_needed");}],["cpb_used",function(r){return V(r,"op.cpb");}],["coming_off_bypass",function(r){return V(r,"op.wean");}],["chest_at_discharge",function(r){return V(r,"op.chest");}],["cpb_time_min",function(r){return V(r,"op.cpbtime");}],["crossclamp_min",function(r){return V(r,"op.xclamp");}],["bypass_lowest_temp_c",function(r){return V(r,"op.lowtemp");}],["arterial_cannulation",function(r){return V(r,"op.art_cann");}],["venous_cannulation",function(r){return V(r,"op.ven_cann");}],["cardioplegia_route",function(r){return V(r,"op.cp_route");}],["cardioplegia_temp",function(r){return V(r,"op.cp_temp");}],["cardioplegia_kind",function(r){return V(r,"op.cp_kind");}],["intraop_blood",function(r){return V(r,"op.blood");}],
  ["euroscore2_pct",function(r){return r.euroscore2==null?"":r.euroscore2.toFixed(2);}],["egyptian_valve_score_pct",function(r){return r.nss==null?"":r.nss.toFixed(2);}],
  ["status",function(r){return V(r,"outcome.status");}],["death_timing",function(r){return V(r,"outcome.timing");}],["cause_of_death",function(r){return V(r,"outcome.cause");}],
- ["reexploration_bleeding",function(r){return mflag(r,"reexp");}],["delayed_recovery",function(r){return mflag(r,"delayed");}],["postop_psychosis",function(r){return mflag(r,"psych");}],["new_stroke",function(r){return mflag(r,"stroke");}],["new_renal_failure",function(r){return mflag(r,"renal");}],["prolonged_ventilation",function(r){return mflag(r,"vent");}],["deep_sternal_infection",function(r){return mflag(r,"dswi");}],["new_af",function(r){return mflag(r,"af");}],["mcs_postop",function(r){return mflag(r,"mcs");}],["sepsis",function(r){return mflag(r,"sepsis");}],["return_to_theatre",function(r){return mflag(r,"rtt");}],["outcome_data_complete",function(r){return outcomeComplete(r)?"Yes":"No";}],
+ ["reexploration_bleeding",function(r){return mflag(r,"reexp");}],["delayed_recovery",function(r){return mflag(r,"delayed");}],["postop_psychosis",function(r){return mflag(r,"psych");}],["new_stroke",function(r){return mflag(r,"stroke");}],["new_renal_failure",function(r){return mflag(r,"renal");}],["prolonged_ventilation",function(r){return mflag(r,"vent");}],["prolonged_vent_reason",function(r){return V(r,"morb.vent_reason");}],["deep_sternal_infection",function(r){return mflag(r,"dswi");}],["new_af",function(r){return mflag(r,"af");}],["mcs_postop",function(r){return mflag(r,"mcs");}],["sepsis",function(r){return mflag(r,"sepsis");}],["return_to_theatre",function(r){return mflag(r,"rtt");}],["outcome_data_complete",function(r){return outcomeComplete(r)?"Yes":"No";}],
  ["ventilation_hours",function(r){return V(r,"res.vent");}],["icu_days",function(r){return V(r,"res.icu");}],["discharge_date",function(r){return V(r,"res.discharge");}],["postop_hospital_days",function(r){return V(r,"res.los");}]
 ];
 function flatMatrix(list){
@@ -1949,7 +2006,7 @@ function exportNationalCSV(){if(!merged.length){alert("Load centre files first."
  var d=load("reg_data");if(d){try{data=JSON.parse(d)||[];}catch(e){data=[];}}
  CENTRE_FIELDS.forEach(function(f){var e=$(f);if(e)e.addEventListener("input",function(){store("reg_"+f,e.value);});});
  renderSurgeons(); renderHospitals(); renderTable(); renderDash();
- onIdType(); onNid(); pumpChange(); statusToggle(); cvaToggle(); losCalc();
+ onIdType(); onNid(); pumpChange(); statusToggle(); cvaToggle(); losCalc(); ventReasonToggle();
  ["valve","cabg","aortic","cong"].forEach(function(k){toggleModule(k);});
  ["ao","mi","tr","pu"].forEach(valveRefresh);
  var me=$("mode_entry"); if(me){me.addEventListener("change",function(){refreshScores();gateSections();});me.addEventListener("input",function(){refreshScores();gateSections();});}
