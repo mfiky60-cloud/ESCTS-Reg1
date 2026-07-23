@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_35.html -->
+<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_37.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
 <script src="./index_files/xlsx.full.min.js.download"></script>
@@ -221,12 +221,12 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 <!-- ================= CENTRE / ENTRY MODE ================= -->
 <div id="mode_entry">
 
-<div id="backupreminder" class="backup-reminder" style="display: none;">
- <span id="backupremindertxt">⚠ You have <b>1</b> operation entered since your last backup. Export a JSON backup to keep it safe — especially before closing this page or leaving it for the day.</span>
+<div id="backupreminder" class="backup-reminder" style="display:none">
+ <span id="backupremindertxt"></span>
  <button class="btn sm" onclick="exportJSON()">⬇ Export JSON backup now</button>
 </div>
 
-<div id="outcomenote" class="outcome-note" style="display: none;"><span>📝 <b>This file is not yet complete.</b> Still to fill in the Outcome section (7): <b>ventilation hours, ICU stay (days), date of discharge</b>.</span><button class="btn sm" onclick="var e=document.getElementById(&#39;card_outcome&#39;);if(e)e.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;});">Go to outcome ▾</button></div>
+<div id="outcomenote" class="outcome-note" style="display:none"></div>
 
 <details class="note" open="">
 <summary>📋 How this registry works — please read before you start</summary>
@@ -305,7 +305,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <select id="id_type" onchange="onIdType()"><option value="egyptian">Egyptian (National ID)</option><option value="nonegyptian">Non-Egyptian (passport / other ID)</option><option value="noid">No ID (paediatric / unidentified)</option></select></div>
   <div class="inp" id="nidwrap"><label>Egyptian National ID <span class="req">*</span></label>
    <input id="nid" inputmode="numeric" maxlength="14" placeholder="14 digits — DOB, age, sex, governorate read automatically" oninput="onNid()">
-   <div class="idstatus" id="nidstatus" style=""></div></div>
+   <div class="idstatus" id="nidstatus"></div></div>
   <div class="inp hidden" id="codewrap"><label id="codelabel">Identifier <span class="req">*</span></label>
    <input id="scode" placeholder="passport no. / local study code" oninput="checkDuplicate()"></div>
  </div>
@@ -413,7 +413,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="row">
   <div class="inp"><label>This operation performed <span class="req">*</span></label>
    <span class="yn"><label><input type="radio" name="op_pump" id="op_pump_on" value="on" onchange="pumpChange()">On pump</label><label><input type="radio" name="op_pump" id="op_pump_off" value="off" onchange="pumpChange()">Off pump</label></span></div>
-  <div class="inp" id="arrestwrap5" style="display: none;"><label>Circulatory arrest needed <span class="req">*</span></label>
+  <div class="inp" id="arrestwrap5" style="display:none"><label>Circulatory arrest needed <span class="req">*</span></label>
    <span class="yn"><label><input type="radio" name="op_arrest" id="op_arrest_yes" value="yes" onchange="pumpChange()">Yes</label><label><input type="radio" name="op_arrest" id="op_arrest_no" value="no" onchange="pumpChange()">No</label></span></div>
  </div>
  <div class="s3lock" id="s5msg" style="display:none"></div>
@@ -512,7 +512,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <!-- CABG MODULE -->
-<div class="module cabg gated gated2 locked hidden" id="mod_cabg">
+<div class="module cabg hidden gated gated2 locked" id="mod_cabg">
  <div class="mh">🩸 CORONARY ARTERY BYPASS GRAFTING</div>
  <div class="mb">
   <div class="note-inline" style="margin-bottom:10px">Clinical presentation (angina / infarct) is recorded once in the preoperative section above. Set the number of distal anastomoses — one graft form opens per anastomosis.</div>
@@ -678,7 +678,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="field"><label class="fl">Ventilation (hours)</label><input type="number" min="0" max="2000" class="narrow" id="r_vent" placeholder="e.g. 8"></div>
   <div class="field"><label class="fl">ICU stay (days)</label><input type="number" min="0" max="365" step="0.5" class="narrow" id="r_icu" placeholder="e.g. 2"></div>
   <div class="field"><label class="fl">Date of discharge<span class="sub">postoperative stay calculated</span></label><input type="date" id="r_discharge" oninput="losCalc()"></div>
-  <div class="field"><label class="fl">Postoperative hospital stay (days)<span class="sub">discharge date − operation date</span></label><span id="d_los" style="font-weight:700;color:var(--navy)">0 days (recorded earlier)</span><input type="hidden" id="r_los" value="0"></div>
+  <div class="field"><label class="fl">Postoperative hospital stay (days)<span class="sub">discharge date − operation date</span></label><span id="d_los" style="font-weight:700;color:var(--navy)">—</span><input type="hidden" id="r_los"></div>
  </div>
 </div>
 
@@ -686,7 +686,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="bar" style="margin-top:0">
   <button class="btn green" id="savebtn" onclick="savePatient()">＋ Save operation to registry</button>
   <button class="btn ghost" onclick="clearForm()">Clear form</button>
-  <span id="msg" class="msg" style="color: var(--green);"></span>
+  <span id="msg" class="msg" style="color:var(--red)"></span>
  </div>
 </div>
 
@@ -729,7 +729,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <button class="btn alt" onclick="exportCSV()">⬇ Export CSV (flat)</button>
   <button class="btn ghost" onclick="clearAll()">Clear all data</button>
  </div>
- <div class="okbox" id="expmsg" style="display: none;">✓ JSON backup (no patient names — safe to send to the coordinator) downloaded. Your 8 operations remain saved on this device — keep entering more and export again anytime.</div>
+ <div class="okbox" id="expmsg" style="display:none"></div>
  <div class="note-inline">Exporting never erases anything — your operations stay saved on this device (in this browser) until you press <b>Clear all data</b>. You can keep entering more operations and export again later.</div>
 
  <div class="sec" style="margin-top:18px">Backup &amp; restore</div>
