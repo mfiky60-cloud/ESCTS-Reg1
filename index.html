@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_37.html -->
+<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_44.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
 <script src="./index_files/xlsx.full.min.js.download"></script>
@@ -92,6 +92,8 @@ details.note[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 .privnum{font-size:11px;color:var(--mute)}
 .casebadges{margin-top:3px;display:flex;gap:5px;flex-wrap:wrap}
 .casebadge{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;text-decoration:none;white-space:nowrap}
+.reportbtn{margin-left:6px;background:var(--navy);color:#fff;border:none;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.reportbtn:hover{filter:brightness(1.15)}
 .casebadge.notes{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;cursor:help}
 .surglegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 12px}
 .leg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink)}
@@ -157,6 +159,8 @@ td.l,th.l{text-align:left}
 .dropzone{border:2px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--mute);background:#fbfcfe;transition:.15s;cursor:pointer}
 .dropzone.hover{border-color:var(--navy);background:#f0f6ff;color:var(--navy)}
 .filechip{display:inline-flex;align-items:center;gap:8px;background:#eef4fb;border:1px solid #cfe0f2;border-radius:8px;padding:6px 12px;font-size:12.5px;margin:4px;font-weight:600;color:var(--navy)}
+.editchip .chiplbl{cursor:pointer}
+.editchip .chiplbl:hover{text-decoration:underline}
 .note-inline{font-size:12px;color:var(--mute);margin-top:4px}
 footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line-height:1.7}
 .warnbox{margin:12px 0;padding:10px 14px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12.5px;font-weight:600}
@@ -202,7 +206,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="soc">Egyptian Society of Cardiothoracic Surgery · ESCTS</div>
    <h1>National Cardiac Surgery Registry</h1>
    <p>Modular multi-centre data-collection instrument for adult and congenital cardiac surgery, under the auspices of the ESCTS. Each patient is identified by Egyptian National ID; selecting a patient's procedures deploys the matching detailed forms and builds one unified record. Data stays on this device until you export the backup JSON file by email to a national coordinator.</p>
-   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.3</span>
+   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.6</span>
   </div>
  </div>
 </header>
@@ -278,22 +282,24 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  </div>
  <div class="sec">Operating hospitals</div>
  <div class="row">
-  <div class="inp"><label>Hospital name</label><input id="h_name" placeholder="e.g. Ain Shams Specialised Hospital" enterkeyhint="done" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();addHospital();}"></div>
-  <div class="inp sm" style="display:flex;align-items:flex-end"><button type="button" class="btn sm alt" style="width:100%" onclick="addHospital()">＋ Add hospital</button></div>
+  <div class="inp sm"><label>Code</label><input id="h_code" placeholder="e.g. ICC" enterkeyhint="next" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();var n=$(&#39;h_name&#39;);if(n)n.focus();}"></div>
+  <div class="inp"><label>Official hospital name</label><input id="h_name" placeholder="e.g. International Cardiac Centre" enterkeyhint="done" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();addHospital();}"></div>
+  <div class="inp sm" style="display:flex;align-items:flex-end"><button type="button" class="btn sm alt" style="width:100%" onclick="addHospital()">＋ Add / update</button></div>
  </div>
- <div id="hospitallist" class="pill-select" style="margin-top:4px"><span class="filechip">Wadi <span class="del" title="Remove" onclick="delHospital(0)">✕</span></span><span class="filechip">Gawy <span class="del" title="Remove" onclick="delHospital(1)">✕</span></span></div>
- <div class="note-inline">Add every hospital your unit operates in — they appear in the “hospital” list in section 3. Kept on this device only and never sent to the national coordinator.</div>
+ <div id="hospitallist" class="pill-select" style="margin-top:4px"><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editHospital(0)">Wadi — Wadi El-Nil Hospital</span> <span class="del" title="Remove" onclick="delHospital(0)">✕</span></span><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editHospital(1)">Gawy — Air Force Specialized Hospital</span> <span class="del" title="Remove" onclick="delHospital(1)">✕</span></span><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editHospital(2)">ICC — International Cardiac Centre</span> <span class="del" title="Remove" onclick="delHospital(2)">✕</span></span></div>
+ <div class="note-inline">Give each hospital a short <b>code</b> and its <b>official name</b> (e.g. ICC → International Cardiac Centre). The code appears in the section 3 list; the official name prints at the top of the operative report. <b>To edit one, click it</b> — it loads into the boxes; change it and press Add / update. Kept on this device only and never sent to the national coordinator.</div>
 </div>
 
 <div class="card">
  <h2><span class="n">2</span> Surgeon register &nbsp;<span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— each surgeon: personal code or anonymous</span></h2>
  <div class="row">
-  <div class="inp"><label>Surgeon code / initials</label><input id="s_code" placeholder="e.g. MEF-01 or leave to add Anonymous"></div>
+  <div class="inp sm"><label>Surgeon code / initials</label><input id="s_code" placeholder="e.g. MEF"></div>
+  <div class="inp"><label>Full name</label><input id="s_name" placeholder="e.g. Prof. Mohamed El-Fiky"></div>
   <div class="inp sm"><label>Role</label><select id="s_role"><option>Consultant</option><option>Senior specialist</option><option>Specialist / registrar</option><option>Fellow</option></select></div>
-  <div class="inp sm" style="display:flex;align-items:flex-end"><button class="btn sm alt" onclick="addSurgeon()">＋ Add surgeon</button></div>
+  <div class="inp sm" style="display:flex;align-items:flex-end"><button type="button" class="btn sm alt" onclick="addSurgeon()">＋ Add / update</button></div>
  </div>
- <div id="surgeonlist" class="pill-select" style="margin-top:4px"><span class="filechip">MEF · Consultant <span class="del" title="Remove" onclick="delSurgeon(0)">✕</span></span><span class="filechip">KT · Specialist / registrar <span class="del" title="Remove" onclick="delSurgeon(1)">✕</span></span></div>
- <div class="note-inline">Surgeons are stored on this device only and offered in the “operating surgeon” list below. “Anonymous” is always available.</div>
+ <div id="surgeonlist" class="pill-select" style="margin-top:4px"><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editSurgeon(0)">MEF — Prof. Mohamed M. El-Fiky · Consultant</span> <span class="del" title="Remove" onclick="delSurgeon(0)">✕</span></span><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editSurgeon(1)">KT · Specialist / registrar</span> <span class="del" title="Remove" onclick="delSurgeon(1)">✕</span></span></div>
+ <div class="note-inline">Surgeons are stored on this device only and offered in the “operating surgeon” list below. <b>To add a full name to an existing surgeon, click their chip</b> — it loads into the boxes; fill the name and press Add / update. “Anonymous” is always available.</div>
 </div>
 
 <div class="card">
@@ -317,7 +323,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
  <div class="sec">Local identification <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— optional, stays on this device</span></div>
  <div class="row">
-  <div class="inp"><label>Hospital</label><select id="priv_hospital"><option value="">— select —</option><option value="Wadi">Wadi</option><option value="Gawy">Gawy</option></select></div>
+  <div class="inp"><label>Hospital</label><select id="priv_hospital"><option value="">— select —</option><option value="Wadi">Wadi — Wadi El-Nil Hospital</option><option value="Gawy">Gawy — Air Force Specialized Hospital</option><option value="ICC">ICC — International Cardiac Centre</option></select></div>
   <div class="inp sm"><label>Hospital number</label><input id="priv_hospnum" placeholder="e.g. 2026/1184"></div>
   <div class="inp"><label>Patient name</label><input id="priv_name" placeholder="for your own identification only"></div>
  </div>
@@ -331,8 +337,8 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="privnote">🔒 These fields are <b>optional</b> and exist only for your own use — to recognise your patients and keep notes and images against a case. They are stored on this device, shown in your records table, and are <b>never included in the Excel export or the JSON backup sent to the national coordinator</b>. Use “Private backup (with names)” in section 10 if you want a personal copy that keeps them.</div>
 
  <div class="row" style="margin-top:8px">
-  <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()" max="2026-07-23"></div>
-  <div class="inp"><label>Operating surgeon</label><select id="op_surgeon"><option value="Anonymous">Anonymous</option><option value="MEF">MEF (Consultant)</option><option value="KT">KT (Specialist / registrar)</option></select></div>
+  <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()" max="2026-07-26"></div>
+  <div class="inp"><label>Operating surgeon</label><select id="op_surgeon"><option value="Anonymous">Anonymous</option><option value="MEF">MEF — Prof. Mohamed M. El-Fiky (Consultant)</option><option value="KT">KT (Specialist / registrar)</option></select></div>
   <div class="inp sm"><label>Operative priority</label>
    <select id="urgency"><option value="Elective">Elective</option><option value="Urgent">Urgent</option><option value="Emergency">Emergency</option><option value="Salvage">Salvage</option></select></div>
  </div>
@@ -692,9 +698,9 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
 <div class="card">
  <h2><span class="n">8</span> Collected operations — <span class="count" id="count">8</span></h2>
- <div class="tablewrap" id="tblwrap" style="max-height: 270px;"><table id="tbl"><thead><tr>
+ <div class="tablewrap" id="tblwrap" style="max-height: 427px;"><table id="tbl"><thead><tr>
    <th class="l">ID</th><th>Age</th><th>Sex</th><th>Date</th><th>Surgeon</th><th class="l">Procedures</th><th>Outcome</th><th>Cause</th><th></th>
- </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳1d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Test Test</div><div class="casebadges"><a class="casebadge" href="https://1drv.ms/f/c/7a7a51df449d5bfa/IgAG3IoPqqD8TaLpoOvxwoJpAZJbZExAGfj3lSTh_LDiAIY?e=iq5zRz" target="_blank" rel="noopener" title="Open the case images" onclick="event.stopPropagation()">📎 images</a><span class="casebadge notes" title="Testing the text box.">📝 notes</span></div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳4d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳8d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳9d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳18d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
+ </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privname">Salwa Barakat</div><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrvwxfhn1amb&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳4d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Hisham El-Guindy</div><div class="privnum">136092500</div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrsonrk7wg35&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span><div class="privname">Mohamed Kadeil</div><div class="privnum">262533</div></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrbn9af78jr&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳10d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span><div class="privname">Taha Khameis</div><div class="privnum">261779</div><div class="casebadges"><a class="casebadge" href="https://1drv.ms/f/c/7a7a51df449d5bfa/IgALWKyjb1GRTIFL_LcBaARgAX9S-dmjJEGmJWFkyYR2zRo" target="_blank" rel="noopener" title="Open the case images" onclick="event.stopPropagation()">📎 images</a><span class="casebadge notes" title="Endocarditis on a stent deployed 3 months prior causing mycotic aneurysm">📝 notes</span></div></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrccoa5monx&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳10d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span><div class="privname">Ashraf Mousa</div><div class="privnum">8923300</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrm0r5ajrlpc&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span><div class="privname">Hany Abdul Razek</div><div class="privnum">135800100</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrkd7pmckgg6&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳12d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span><div class="privname">Mahmoud Mohamed</div><div class="privnum">202637181</div></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrhmwgb07hcq&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳14d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span><div class="privname">Mona Barakat</div><div class="privnum">136064600</div></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrbru5exztze&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳21d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
  <div class="warnbox">⚠ Before exporting: make sure every patient is at least 30 days past surgery, and that anyone who died within 30 days has been updated. Click any ID to edit its record; still-inside-30-days operations are flagged ⏳.</div>
 </div>
 
@@ -787,7 +793,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <footer>
- <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.3 · Research tool, not a substitute for clinical judgement.<br>
+ <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.6 · Research tool, not a substitute for clinical judgement.<br>
  Demographics are derived from the Egyptian National ID structure (century · year · month · day · governorate · sex). Data are stored only in this browser until exported. No patient names are collected.
 </footer>
 
@@ -1090,45 +1096,60 @@ function refreshScores(){
 /* ---- surgeons ---- */
 function addSurgeon(){
  var code=gv("s_code"); if(!code){code="Anonymous";}
- if(surgeons.some(function(s){return s.code.toLowerCase()===code.toLowerCase();})){$("s_code").value="";return;}
- surgeons.push({code:code,role:gv("s_role")||"Consultant"});
+ var name=gv("s_name")||"", role=gv("s_role")||"Consultant";
+ var ix=surgeons.findIndex(function(s){return (s.code||"").toLowerCase()===code.toLowerCase();});
+ if(ix>=0){ surgeons[ix].code=code; if(name)surgeons[ix].name=name; surgeons[ix].role=role; } // update in place — fills in a missing full name
+ else { surgeons.push({code:code,name:name,role:role}); }
  store("reg_surgeons",JSON.stringify(surgeons));
- $("s_code").value=""; renderSurgeons();
+ $("s_code").value=""; if($("s_name"))$("s_name").value=""; renderSurgeons();
 }
+function editSurgeon(i){ var s=surgeons[i]; if(!s)return; $("s_code").value=s.code||""; if($("s_name"))$("s_name").value=s.name||""; if($("s_role"))$("s_role").value=s.role||"Consultant"; if($("s_code"))$("s_code").focus(); }
 function delSurgeon(i){surgeons.splice(i,1);store("reg_surgeons",JSON.stringify(surgeons));renderSurgeons();}
+/* hospitals are {code, name}; tolerate old string entries from earlier versions */
+function hospName(h){ return (typeof h==="string")?h:(h&&(h.name||h.code)||""); }
+function hospCode(h){ return (typeof h==="string")?h:(h&&(h.code||h.name)||""); }
+function hospByCode(code){ for(var i=0;i<hospitals.length;i++){ if(hospCode(hospitals[i])===code) return hospitals[i]; } return null; }
 function addHospital(){
- var name=gv("h_name"); if(!name)return;
- if(hospitals.some(function(h){return h.toLowerCase()===name.toLowerCase();})){$("h_name").value="";return;}
- hospitals.push(name); store("reg_hospitals",JSON.stringify(hospitals));
- $("h_name").value=""; renderHospitals();
+ var code=gv("h_code").trim(), name=gv("h_name").trim();
+ if(!code&&!name)return;
+ if(!code)code=name; if(!name)name=code;
+ var ix=hospitals.findIndex(function(h){return hospCode(h).toLowerCase()===code.toLowerCase();});
+ if(ix>=0){ hospitals[ix]={code:code,name:name}; } // update in place — fills in / corrects the official name
+ else { hospitals.push({code:code,name:name}); }
+ store("reg_hospitals",JSON.stringify(hospitals));
+ $("h_code").value=""; $("h_name").value=""; renderHospitals();
 }
+function editHospital(i){ var h=hospitals[i]; if(!h)return; if($("h_code"))$("h_code").value=hospCode(h); if($("h_name"))$("h_name").value=hospName(h); if($("h_name"))$("h_name").focus(); }
 function delHospital(i){hospitals.splice(i,1);store("reg_hospitals",JSON.stringify(hospitals));renderHospitals();}
 function renderHospitals(){
  var box=$("hospitallist"); if(!box)return; box.innerHTML="";
  if(!hospitals.length){box.innerHTML="<span class='note-inline'>No hospitals added yet — add the hospitals your unit operates in.</span>";}
  hospitals.forEach(function(h,i){
-  var chip=document.createElement("span"); chip.className="filechip";
-  chip.innerHTML=esc(h)+" <span class='del' title='Remove' onclick='delHospital("+i+")'>✕</span>";
+  var chip=document.createElement("span"); chip.className="filechip editchip";
+  var lbl=hospCode(h)+(hospName(h)&&hospName(h)!==hospCode(h)?" — "+hospName(h):"");
+  chip.innerHTML="<span class='chiplbl' title='Click to edit' onclick='editHospital("+i+")'>"+esc(lbl)+"</span> <span class='del' title='Remove' onclick='delHospital("+i+")'>✕</span>";
   box.appendChild(chip);
  });
  var sel=$("priv_hospital"); if(!sel)return;
  var cur=sel.value; sel.innerHTML="<option value=''>— select —</option>";
- hospitals.forEach(function(h){var o=document.createElement("option");o.value=h;o.textContent=h;sel.appendChild(o);});
+ hospitals.forEach(function(h){var o=document.createElement("option");o.value=hospCode(h);o.textContent=hospCode(h)+(hospName(h)&&hospName(h)!==hospCode(h)?" — "+hospName(h):"");sel.appendChild(o);});
  sel.value=cur||"";
 }
 function renderSurgeons(){
  var box=$("surgeonlist"); box.innerHTML="";
  if(!surgeons.length){box.innerHTML="<span class='note-inline'>No surgeons registered yet — “Anonymous” is available by default.</span>";}
  surgeons.forEach(function(s,i){
-  var chip=document.createElement("span"); chip.className="filechip";
-  chip.innerHTML=esc(s.code)+" · "+esc(s.role)+" <span class='del' title='Remove' onclick='delSurgeon("+i+")'>✕</span>";
+  var chip=document.createElement("span"); chip.className="filechip editchip";
+  var lbl=esc(s.code)+(s.name?" — "+esc(s.name):"")+" · "+esc(s.role);
+  chip.innerHTML="<span class='chiplbl' title='Click to edit' onclick='editSurgeon("+i+")'>"+lbl+"</span> <span class='del' title='Remove' onclick='delSurgeon("+i+")'>✕</span>";
   box.appendChild(chip);
  });
  var sel=$("op_surgeon"), cur=sel.value; sel.innerHTML="";
  var opt=document.createElement("option"); opt.value="Anonymous"; opt.textContent="Anonymous"; sel.appendChild(opt);
- surgeons.forEach(function(s){var o=document.createElement("option");o.value=s.code;o.textContent=s.code+" ("+s.role+")";sel.appendChild(o);});
+ surgeons.forEach(function(s){var o=document.createElement("option");o.value=s.code;o.textContent=s.code+(s.name?" — "+s.name:"")+" ("+s.role+")";sel.appendChild(o);});
  sel.value=cur||"Anonymous";
 }
+function surgeonName(code){ for(var i=0;i<surgeons.length;i++){ if(surgeons[i].code===code) return surgeons[i].name||surgeons[i].code; } return code; }
 
 /* ---- module + conditional toggles ---- */
 function toggleModule(key){
@@ -1681,6 +1702,7 @@ function renderTable(){
    "<td style='color:"+(died?"#b03030":"#2a7d46")+";font-weight:700'>"+r.outcome.status+fuFlag(r)+"</td>"+
    "<td>"+esc(r.outcome.cause||"—")+"</td>"+
    "<td><button class='del' onclick=\"delRecord('"+r.rid+"')\">✕</button></td>";
+  tr.querySelector("td:nth-child(6)").insertAdjacentHTML("beforeend"," <button class='reportbtn' title='Generate a Word operative report for this patient' onclick=\"event.stopPropagation();makeReport('"+r.rid+"')\">📄 report</button>");
   tb.appendChild(tr);
  });
  // keep the visible area at ~5 most-recent patients; scroll for the rest
@@ -1881,6 +1903,228 @@ function congCols(){return [["defect",function(r){return V(r,"cong.defect");}],[
 /* ================= exports ================= */
 function safeName(){return (gv("c_name")||"centre").replace(/[^a-z0-9]+/gi,"_");}
 function download(blob,fname){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();document.body.removeChild(a);}
+
+/* ================= OPERATIVE REPORT (.docx) ================= */
+/* Minimal ZIP writer (STORE, no compression) — lets us emit a real .docx with no library, keeping the single-file design. */
+var __crcTable=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function __crc32(bytes){var c=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)c=__crcTable[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function __utf8(str){return new TextEncoder().encode(str);}
+function zipStore(files){ // files: [{name, data(Uint8Array)}]
+ var chunks=[],central=[],offset=0;
+ function u16(n){return [n&255,(n>>>8)&255];}
+ function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];}
+ files.forEach(function(f){
+  var name=__utf8(f.name), crc=__crc32(f.data), sz=f.data.length;
+  var local=[].concat(u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(sz),u32(sz),u16(name.length),u16(0));
+  chunks.push(new Uint8Array(local)); chunks.push(name); chunks.push(f.data);
+  var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(sz),u32(sz),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+  central.push(new Uint8Array(cen)); central.push(name);
+  offset+=local.length+name.length+sz;
+ });
+ var cenStart=offset,cenSize=0; central.forEach(function(c){cenSize+=c.length;});
+ var end=[].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(cenStart),u16(0));
+ var all=chunks.concat(central,[new Uint8Array(end)]);
+ var total=0; all.forEach(function(c){total+=c.length;});
+ var out=new Uint8Array(total),p=0; all.forEach(function(c){out.set(c,p);p+=c.length;});
+ return out;
+}
+function xmlEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+/* a paragraph of runs: opts {b:bold, sz:half-points, color, align, sub:spacing} */
+function wPara(runs,opts){opts=opts||{};
+ var pr="<w:pPr>"+(opts.align?"<w:jc w:val=\""+opts.align+"\"/>":"")+"<w:spacing w:after=\""+(opts.after==null?120:opts.after)+"\" w:line=\"264\" w:lineRule=\"auto\"/>"+(opts.border?"<w:pBdr><w:bottom w:val=\"single\" w:sz=\"6\" w:space=\"2\" w:color=\"C8A02C\"/></w:pBdr>":"")+"</w:pPr>";
+ var body=(typeof runs==="string")?[[runs,{}]]:runs;
+ var r=body.map(function(x){var t=x[0],o=x[1]||{};
+  var rpr="<w:rPr>"+(o.b?"<w:b/>":"")+(o.i?"<w:i/>":"")+(o.sz?"<w:sz w:val=\""+o.sz+"\"/><w:szCs w:val=\""+o.sz+"\"/>":"")+(o.color?"<w:color w:val=\""+o.color+"\"/>":"")+"<w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/></w:rPr>";
+  return "<w:r>"+rpr+"<w:t xml:space=\"preserve\">"+xmlEsc(t)+"</w:t></w:r>";
+ }).join("");
+ return "<w:p>"+pr+r+"</w:p>";
+}
+function wHeading(text){return wPara([[text,{b:true,sz:26,color:"14345C"}]],{after:60});}
+function wField(label,value){ if(value==null||value==="")return "";
+ return wPara([[label+":  ",{b:true,sz:21,color:"334155"}],[String(value),{sz:21}]],{after:60}); }
+function yn(v){return v===true||v==="yes"?"Yes":(v===false||v==="no"?"No":"");}
+
+function reportValveText(v){
+ var parts=[];
+ function seg(name,o){ if(!o||!o.int||o.int==="None"||o.int==="")return;
+  var s=name+" valve: "+o.int; var extra=[];
+  if(o.pros)extra.push(o.pros+(o.size?" "+o.size+"mm":"")+(o.prosmodel?" ("+o.prosmodel+")":""));
+  if(o.rep)extra.push(o.rep);
+  if(o.ring)extra.push(o.ring+(o.ringsize?" "+o.ringsize+"mm":""));
+  if(name==="Aortic"&&o.enlarge==="yes")extra.push("with aortic root enlargement");
+  if(o.aet)extra.push("aetiology: "+o.aet);
+  if(extra.length)s+=" — "+extra.join("; ");
+  parts.push(s); }
+ seg("Aortic",v.ao);seg("Mitral",v.mi);seg("Tricuspid",v.tr);seg("Pulmonary",v.pu);
+ if(v.maze)parts.push("Concomitant MAZE / ablation");
+ if(v.laa)parts.push("Left atrial appendage closure");
+ return parts;
+}
+function preopSummary(r){
+ // build a clinical prose summary of the patient's preoperative condition
+ var p=r.preop||{}; var bits=[];
+ // demographics
+ var who=(r.age!==""&&r.age!=null?r.age+"-year-old ":"")+(r.sex==="M"?"male":(r.sex==="F"?"female":"patient"));
+ // presentation / coronary burden
+ var lead=[];
+ if(r.procs&&r.procs.cabg&&r.cabg&&r.cabg.vessels){
+  var vmap={"Single vessel":"single-vessel","Two vessel":"two-vessel","Three vessel":"triple-vessel"};
+  lead.push((vmap[r.cabg.vessels]||r.cabg.vessels.toLowerCase())+" coronary artery disease");
+  if(r.cabg.lm)lead.push("left main disease");
+ }
+ if(p.presentation && !/asymptomatic/i.test(p.presentation)) lead.push("presenting with "+p.presentation.toLowerCase());
+ // valve lesions
+ if(r.procs&&r.procs.valve&&r.valve){
+  ["ao","mi","tr","pu"].forEach(function(k){var vn={ao:"aortic",mi:"mitral",tr:"tricuspid",pu:"pulmonary"}[k];var o=r.valve[k];
+   if(o&&o.lesion) lead.push(vn+" "+o.lesion.toLowerCase()); });
+ }
+ if(r.procs&&r.procs.aortic&&r.aortic&&r.aortic.path) lead.push(r.aortic.path.toLowerCase());
+ // comorbidities
+ var co=[];
+ if(p.diabetes==="Insulin")co.push("insulin-treated diabetic"); else if(p.diabetes==="Diet/oral")co.push("diabetic (oral/diet)");
+ if(p.hba1c)co.push("HbA1c "+p.hba1c+"%");
+ if(p.htn===true||p.htn==="yes")co.push("hypertensive");
+ if(p.smoke===true||p.smoke==="yes")co.push("smoker");
+ if(p.copd===true||p.copd==="yes")co.push("COPD");
+ if(p.pvd===true||p.pvd==="yes")co.push("peripheral vascular disease");
+ if(p.cva===true||p.cva==="yes")co.push("previous stroke"+(p.cva_resid==="yes"?" with residual deficit":""));
+ if(p.stent===true||p.stent==="yes")co.push("previous coronary stenting");
+ if(p.redo===true||p.redo==="yes")co.push("previous cardiac surgery (redo)");
+ if(p.mi===true||p.mi==="yes")co.push("recent myocardial infarction");
+ if(p.dialysis===true||p.dialysis==="yes")co.push("on dialysis"); else if(p.renal&&p.renal!=="Normal")co.push(p.renal.toLowerCase()+" renal impairment");
+ if(p.endoc===true||p.endoc==="yes")co.push("active endocarditis");
+ // LV / functional
+ var fn=[];
+ if(p.ef_num)fn.push("ejection fraction "+p.ef_num+"%"); else if(p.ef)fn.push((p.ef.toLowerCase())+" LV function");
+ if(p.nyha)fn.push("NYHA class "+p.nyha);
+ if(p.critical===true||p.critical==="yes")fn.push("critical preoperative state");
+ // assemble
+ var s=who;
+ if(lead.length) s+=" with "+joinList(lead);
+ s+=".";
+ if(co.length) s+=" Comorbidities: "+joinList(co)+".";
+ if(fn.length) s+=" "+cap(joinList(fn))+".";
+ return s;
+}
+function joinList(a){ if(a.length<=1)return a.join(""); return a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+function cap(s){ return s?s.charAt(0).toUpperCase()+s.slice(1):s; }
+function reportBody(r){
+ var b=[]; var P=r.priv||{};
+ // header — official hospital name (from the code stored on the case), then department
+ var ho=(P.hospital?hospByCode(P.hospital):null);
+ var centreName=(ho?hospName(ho):(P.hospital||gv("c_name")))||"Cardiac Surgery Unit";
+ b.push(wPara([[centreName,{b:true,sz:28,color:"14345C"}]],{align:"center",after:10}));
+ b.push(wPara([["Cardiac Surgery Department",{sz:20,color:"64748B"}]],{align:"center",after:40}));
+ b.push(wPara([["OPERATIVE REPORT",{b:true,sz:24,color:"C8A02C"}]],{align:"center",after:60,border:true}));
+
+ b.push(wHeading("Patient"));
+ if(P.name)b.push(wField("Name",P.name));
+ b.push(wField("National ID / code",r.pid));
+ if(P.hospnum)b.push(wField("Hospital number",P.hospnum));
+ b.push(wField("Age / sex",(r.age!==""&&r.age!=null?r.age+" yrs":"")+(r.sex?" · "+(r.sex==="M"?"Male":"Female"):"")));
+ b.push(wField("Date of operation",r.op_date));
+ b.push(wField("Operating surgeon",surgeonName(r.surgeon)));
+ b.push(wField("Priority",r.urgency));
+
+ // preoperative summary
+ b.push(wHeading("Preoperative summary"));
+ b.push(wPara([[preopSummary(r),{sz:21}]],{after:60}));
+ var sc=[];
+ if(r.euroscore2!=null) sc.push(["EuroSCORE II (predicted mortality):  ",{b:true,sz:21,color:"334155"}],[r.euroscore2.toFixed(2)+"%   ",{sz:21}]);
+ if(r.nss!=null && r.procs && r.procs.valve) sc.push(["Egyptian valve score (NSS):  ",{b:true,sz:21,color:"334155"}],[r.nss.toFixed(2)+"%",{sz:21}]);
+ if(sc.length) b.push(wPara(sc,{after:60}));
+
+ b.push(wHeading("Procedure"));
+ b.push(wField("Operation",procPlain(r)));
+ b.push(wField("Approach",r.approach));
+ // valve
+ if(r.procs&&r.procs.valve&&r.valve){ reportValveText(r.valve).forEach(function(line){ b.push(wPara([["• ",{b:true,color:"14345C"}],[line,{sz:21}]],{after:40})); }); }
+ // CABG
+ if(r.procs&&r.procs.cabg&&r.cabg){
+  b.push(wField("Coronary disease",r.cabg.vessels));
+  b.push(wField("Distal anastomoses",r.cabg.ngrafts));
+  var gs=graftSummary(r); if(gs)b.push(wPara([["Grafts:  ",{b:true,sz:21,color:"334155"}],[gs,{sz:20}]],{after:60}));
+ }
+ // aortic
+ if(r.procs&&r.procs.aortic&&r.aortic){
+  var segs=[]; if(r.aortic.s_root==="yes")segs.push("root"); if(r.aortic.s_asc==="yes")segs.push("ascending"); if(r.aortic.s_arch==="yes")segs.push("arch"); if(r.aortic.s_desc==="yes")segs.push("descending");
+  b.push(wField("Aortic pathology",r.aortic.path));
+  if(segs.length)b.push(wField("Segments involved",segs.join(", ")));
+  b.push(wField("Root / ascending procedure",r.aortic.proc));
+  b.push(wField("Arch procedure",r.aortic.arch));
+ }
+ // congenital
+ if(r.procs&&r.procs.cong&&r.cong){
+  b.push(wField("Primary defect",r.cong.defect));
+  b.push(wField("Repair strategy",r.cong.strategy));
+  b.push(wField("Procedure detail",r.cong.proc));
+ }
+
+ // bypass
+ b.push(wHeading("Cardiopulmonary bypass"));
+ if(r.op&&(r.op.pump==="on"||r.op.cpb)){
+  b.push(wField("Bypass",("On-pump"+(r.op.arrest_needed==="yes"?", with circulatory arrest":""))));
+  b.push(wField("Bypass time",r.op.cpbtime?r.op.cpbtime+" min":""));
+  b.push(wField("Cross-clamp time",r.op.xclamp?r.op.xclamp+" min":""));
+  if(r.op.arrest_min)b.push(wField("Circulatory arrest",r.op.arrest_min+" min"+(r.op.cerebral?" ("+r.op.cerebral+")":"")));
+  b.push(wField("Lowest temperature",r.op.lowtemp?r.op.lowtemp+" °C":""));
+  b.push(wField("Cardioplegia",[r.op.cp_kind,r.op.cp_route,r.op.cp_temp].filter(Boolean).join(", ")));
+  b.push(wField("Coming off bypass",r.op.wean));
+ } else {
+  b.push(wField("Bypass","Off-pump (beating heart)"));
+ }
+ b.push(wField("Chest at end of operation",r.op&&r.op.chest));
+
+ // outcome
+ b.push(wHeading("Postoperative course & outcome"));
+ var st=r.outcome&&r.outcome.status;
+ b.push(wField("Status",st==="DOT"?"Died on table (failure to come off bypass)":st));
+ if(st==="Died"||st==="DOT"){ b.push(wField("Cause of death",r.outcome.cause)); if(r.outcome.timing)b.push(wField("Timing",r.outcome.timing)); }
+ if(r.res){
+  b.push(wField("Ventilation",r.res.vent!==""&&r.res.vent!=null?r.res.vent+" h":""));
+  b.push(wField("ICU stay",r.res.icu!==""&&r.res.icu!=null?r.res.icu+" days":""));
+  if(r.res.discharge)b.push(wField("Date of discharge",r.res.discharge));
+  if(r.res.los!==""&&r.res.los!=null)b.push(wField("Postoperative stay",r.res.los+" days"));
+ }
+ // named complications (Yes only)
+ if(st!=="DOT"&&r.morb){
+  var cmap=[["reexp","Re-exploration for bleeding"],["delayed","Delayed recovery"],["psych","Postoperative psychosis"],["stroke","New stroke"],["renal","New renal failure / dialysis"],["vent","Prolonged ventilation"],["dswi","Deep sternal wound infection"],["af","New atrial fibrillation"],["mcs","IABP / ECMO"],["sepsis","Sepsis"],["rtt","Return to theatre"]];
+  var comps=cmap.filter(function(c){return r.morb[c[0]]==="yes"||r.morb[c[0]]===true;}).map(function(c){return c[1]+(c[0]==="vent"&&r.morb.vent_reason?" ("+r.morb.vent_reason+")":"");});
+  b.push(wField("Complications",comps.length?comps.join("; "):"None recorded"));
+ }
+ // private notes
+ if(P.notes){ b.push(wHeading("Operative notes")); String(P.notes).split(/\n/).forEach(function(ln){ if(ln.trim())b.push(wPara([[ln,{sz:21}]],{after:40})); }); }
+
+ // signature
+ b.push(wPara([["",{}]],{after:200}));
+ b.push(wPara([[(r.surgeon&&r.surgeon!=="Anonymous"?surgeonName(r.surgeon):"………………………………"),{b:true,sz:22,color:"14345C"}]],{after:10,border:true}));
+ b.push(wPara([["Operating surgeon",{sz:18,color:"64748B"}]],{after:0}));
+ b.push(wPara([["Generated from the ESCTS National Cardiac Surgery Registry on "+new Date().toLocaleDateString()+".  This document is confidential and intended for the patient and treating team.",{i:true,sz:16,color:"94A3B8"}]],{after:0}));
+ return b.join("");
+}
+function procPlain(r){ // human-readable operation name from procs
+ var mods=[]; ["cabg","valve","aortic","cong"].forEach(function(k){if(r.procs&&r.procs[k])mods.push(k);});
+ return comboLabel(mods);
+}
+function makeReport(rid){
+ var r=data.filter(function(x){return x.rid===rid;})[0]; if(!r){alert("Record not found.");return;}
+ var docXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+  '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+
+  reportBody(r)+
+  '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1200" w:bottom="1200" w:left="1300" w:right="1300"/></w:sectPr>'+
+  '</w:body></w:document>';
+ var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+ var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+ var zip=zipStore([
+  {name:"[Content_Types].xml",data:__utf8(ct)},
+  {name:"_rels/.rels",data:__utf8(rels)},
+  {name:"word/document.xml",data:__utf8(docXml)}
+ ]);
+ var who=(r.priv&&r.priv.name?r.priv.name.replace(/[^\w\u0600-\u06FF -]/g,"").replace(/\s+/g,"_"):r.pid);
+ var fname="OperativeReport_"+who+"_"+(r.op_date||todayISO())+".docx";
+ download(new Blob([zip],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),fname);
+ var m=$("expmsg"); if(m){m.style.display="block";m.style.color="var(--green)";m.textContent="✓ Operative report created for “"+(r.priv&&r.priv.name?r.priv.name:r.pid)+"”. Open it in Word, or share it from your Files app.";}
+}
 function needXLSX(){if(typeof XLSX==="undefined"){alert("The Excel engine did not load (no internet when the page opened). Use \"Export CSV\" or \"Export JSON\" instead \u2014 both open in Excel.");return false;}return true;}
 function buildWorkbook(list,summaryGroup){
  var wb=XLSX.utils.book_new();
