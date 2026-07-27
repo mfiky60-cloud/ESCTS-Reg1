@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_44.html -->
+<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_47.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
 <script src="./index_files/xlsx.full.min.js.download"></script>
@@ -206,7 +206,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="soc">Egyptian Society of Cardiothoracic Surgery · ESCTS</div>
    <h1>National Cardiac Surgery Registry</h1>
    <p>Modular multi-centre data-collection instrument for adult and congenital cardiac surgery, under the auspices of the ESCTS. Each patient is identified by Egyptian National ID; selecting a patient's procedures deploys the matching detailed forms and builds one unified record. Data stays on this device until you export the backup JSON file by email to a national coordinator.</p>
-   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.6</span>
+   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.8</span>
   </div>
  </div>
 </header>
@@ -337,7 +337,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="privnote">🔒 These fields are <b>optional</b> and exist only for your own use — to recognise your patients and keep notes and images against a case. They are stored on this device, shown in your records table, and are <b>never included in the Excel export or the JSON backup sent to the national coordinator</b>. Use “Private backup (with names)” in section 10 if you want a personal copy that keeps them.</div>
 
  <div class="row" style="margin-top:8px">
-  <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()" max="2026-07-26"></div>
+  <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()" max="2026-07-27"></div>
   <div class="inp"><label>Operating surgeon</label><select id="op_surgeon"><option value="Anonymous">Anonymous</option><option value="MEF">MEF — Prof. Mohamed M. El-Fiky (Consultant)</option><option value="KT">KT (Specialist / registrar)</option></select></div>
   <div class="inp sm"><label>Operative priority</label>
    <select id="urgency"><option value="Elective">Elective</option><option value="Urgent">Urgent</option><option value="Emergency">Emergency</option><option value="Salvage">Salvage</option></select></div>
@@ -684,7 +684,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="field"><label class="fl">Ventilation (hours)</label><input type="number" min="0" max="2000" class="narrow" id="r_vent" placeholder="e.g. 8"></div>
   <div class="field"><label class="fl">ICU stay (days)</label><input type="number" min="0" max="365" step="0.5" class="narrow" id="r_icu" placeholder="e.g. 2"></div>
   <div class="field"><label class="fl">Date of discharge<span class="sub">postoperative stay calculated</span></label><input type="date" id="r_discharge" oninput="losCalc()"></div>
-  <div class="field"><label class="fl">Postoperative hospital stay (days)<span class="sub">discharge date − operation date</span></label><span id="d_los" style="font-weight:700;color:var(--navy)">—</span><input type="hidden" id="r_los"></div>
+  <div class="field"><label class="fl">Postoperative hospital stay (days)<span class="sub">discharge date − operation date</span></label><span id="d_los" style="font-weight:700;color:var(--navy)">—</span><input type="hidden" id="r_los" value=""></div>
  </div>
 </div>
 
@@ -698,9 +698,17 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
 <div class="card">
  <h2><span class="n">8</span> Collected operations — <span class="count" id="count">8</span></h2>
+ <div class="row" style="margin-bottom:8px">
+  <div class="inp" style="flex:1 1 100%"><label>Search by patient name, National ID, hospital number or date of birth</label>
+   <div style="display:flex;gap:8px;align-items:center">
+    <input id="tblsearch" type="search" style="flex:1" placeholder="type any part — e.g. Ahmed, 1184, or 1975-03" enterkeyhint="search" autocomplete="off" oninput="renderTable()" onsearch="renderTable()" onchange="renderTable()" onkeyup="renderTable()">
+    <button type="button" class="btn sm ghost" onclick="clearSearch()">Clear</button>
+   </div>
+  </div>
+ </div>
  <div class="tablewrap" id="tblwrap" style="max-height: 427px;"><table id="tbl"><thead><tr>
    <th class="l">ID</th><th>Age</th><th>Sex</th><th>Date</th><th>Surgeon</th><th class="l">Procedures</th><th>Outcome</th><th>Cause</th><th></th>
- </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privname">Salwa Barakat</div><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrvwxfhn1amb&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳4d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Hisham El-Guindy</div><div class="privnum">136092500</div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrsonrk7wg35&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳7d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span><div class="privname">Mohamed Kadeil</div><div class="privnum">262533</div></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrbn9af78jr&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳10d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span><div class="privname">Taha Khameis</div><div class="privnum">261779</div><div class="casebadges"><a class="casebadge" href="https://1drv.ms/f/c/7a7a51df449d5bfa/IgALWKyjb1GRTIFL_LcBaARgAX9S-dmjJEGmJWFkyYR2zRo" target="_blank" rel="noopener" title="Open the case images" onclick="event.stopPropagation()">📎 images</a><span class="casebadge notes" title="Endocarditis on a stent deployed 3 months prior causing mycotic aneurysm">📝 notes</span></div></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrccoa5monx&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳10d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span><div class="privname">Ashraf Mousa</div><div class="privnum">8923300</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrm0r5ajrlpc&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span><div class="privname">Hany Abdul Razek</div><div class="privnum">135800100</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrkd7pmckgg6&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳12d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span><div class="privname">Mahmoud Mohamed</div><div class="privnum">202637181</div></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrhmwgb07hcq&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳14d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span><div class="privname">Mona Barakat</div><div class="privnum">136064600</div></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrbru5exztze&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳21d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
+ </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privname">Salwa Barakat</div><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrvwxfhn1amb&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳5d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Hisham El-Guindy</div><div class="privnum">136092500</div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrsonrk7wg35&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳8d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span><div class="privname">Mohamed Kadeil</div><div class="privnum">262533</div></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrbn9af78jr&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span><div class="privname">Taha Khameis</div><div class="privnum">261779</div><div class="casebadges"><a class="casebadge" href="https://1drv.ms/f/c/7a7a51df449d5bfa/IgALWKyjb1GRTIFL_LcBaARgAX9S-dmjJEGmJWFkyYR2zRo" target="_blank" rel="noopener" title="Open the case images" onclick="event.stopPropagation()">📎 images</a><span class="casebadge notes" title="Endocarditis on a stent deployed 3 months prior causing mycotic aneurysm">📝 notes</span></div></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrccoa5monx&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span><div class="privname">Ashraf Mousa</div><div class="privnum">8923300</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrm0r5ajrlpc&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳12d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span><div class="privname">Hany Abdul Razek</div><div class="privnum">135800100</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrkd7pmckgg6&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳13d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span><div class="privname">Mahmoud Mohamed</div><div class="privnum">202637181</div></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrhmwgb07hcq&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳15d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span><div class="privname">Mona Barakat</div><div class="privnum">136064600</div></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrbru5exztze&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳22d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
  <div class="warnbox">⚠ Before exporting: make sure every patient is at least 30 days past surgery, and that anyone who died within 30 days has been updated. Click any ID to edit its record; still-inside-30-days operations are flagged ⏳.</div>
 </div>
 
@@ -793,7 +801,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <footer>
- <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.6 · Research tool, not a substitute for clinical judgement.<br>
+ <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.8 · Research tool, not a substitute for clinical judgement.<br>
  Demographics are derived from the Egyptian National ID structure (century · year · month · day · governorate · sex). Data are stored only in this browser until exported. No patient names are collected.
 </footer>
 
@@ -1412,7 +1420,10 @@ function efChange(){
 function losCalc(){
  var op=gv("op_date"), dc=gv("r_discharge"), out=$("d_los"), hid=$("r_los");
  if(!dc){
-  // no discharge date: keep any stay carried over from an earlier version of the record
+  // No discharge date. Only show a carried-over stay when EDITING a record that was
+  // saved before the discharge-date field existed (has a stored los but no discharge date).
+  var legacy = editRid && hid && hid.value!=="";
+  if(!legacy && hid) hid.value=""; // fresh entry: never inherit a previous patient's stay
   var kept=hid?hid.value:"";
   if(out)out.textContent = kept!==""? kept+" day"+(kept==="1"?"":"s")+" (recorded earlier)" : "—";
   gateSections(); return;
@@ -1688,11 +1699,22 @@ function procTags(r){
 }
 
 /* ---- table ---- */
+function clearSearch(){ var s=$("tblsearch"); if(s)s.value=""; renderTable(); var w=$("tblwrap"); if(w)w.scrollTop=0; }
+function recMatches(r,q){
+ if(!q)return true;
+ var hay=[r.pid, r.dob, r.op_date, r.priv&&r.priv.name, r.priv&&r.priv.hospnum]
+  .filter(Boolean).join("  ").toLowerCase();
+ return hay.indexOf(q)>=0;
+}
 function renderTable(){
  $("count").textContent=data.length;
  var tb=$("tbody"); tb.innerHTML="";
+ var q=(gv("tblsearch")||"").trim().toLowerCase();
  // most recent operation first; records without a date sort to the bottom
  var sorted=data.slice().sort(function(a,b){ return String(b.op_date||"0000-00-00").localeCompare(String(a.op_date||"0000-00-00")); });
+ if(q) sorted=sorted.filter(function(r){return recMatches(r,q);});
+ if(q){ $("count").textContent=sorted.length+" of "+data.length; }
+ if(q && !sorted.length){ tb.innerHTML="<tr><td colspan='9' class='note-inline' style='padding:14px'>No operations match “"+esc(gv("tblsearch"))+"”.</td></tr>"; }
  sorted.forEach(function(r){
   var tr=document.createElement("tr");
   var died=r.outcome.status==="Died";
@@ -1710,10 +1732,11 @@ function renderTable(){
  if(wrap&&tbl){
   var rows=tb.querySelectorAll("tr");
   if(rows.length>5){
-   var head=tbl.querySelector("thead"); var h=head?head.offsetHeight:32;
-   for(var i=0;i<5;i++){ h+=rows[i].offsetHeight; }
-   wrap.style.maxHeight=(h+2)+"px";
+   var head=tbl.querySelector("thead"); var hh=head?head.offsetHeight:32;
+   for(var i=0;i<5;i++){ if(rows[i]) hh+=rows[i].offsetHeight; }
+   wrap.style.maxHeight=(hh>40?hh+2:340)+"px";
   } else { wrap.style.maxHeight="none"; }
+  if(!q) wrap.scrollTop=0; // returning to the full list: show it from the top
  }
 }
 function delRecord(rid){data=data.filter(function(r){return r.rid!==rid;});persist();renderTable();renderDash();}
@@ -1734,7 +1757,7 @@ function clearForm(keepMsg){
   else if(el.type==="radio"){el.checked=false;}
   else if(el.tagName==="SELECT"){el.selectedIndex=0;}
   else if(el.tagName==="TEXTAREA"){el.value="";}
-  else if(el.type==="number"||el.type==="text"||el.type==="date"||el.type==="url"){el.value="";}
+  else if(el.type==="number"||el.type==="text"||el.type==="date"||el.type==="url"||el.type==="hidden"){el.value="";}
  });
  $("id_type").value="egyptian";
  if($("cb_grafts"))$("cb_grafts").innerHTML=""; if($("cb_arterial_calc"))$("cb_arterial_calc").innerHTML="";
