@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_47.html -->
+<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_48.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
-<script src="./index_files/xlsx.full.min.js.download"></script>
 <style>
 :root{
  --navy:#1f4e79;--navyd:#15314f;--teal:#1c7293;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--panel:#fff;
@@ -206,7 +205,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="soc">Egyptian Society of Cardiothoracic Surgery · ESCTS</div>
    <h1>National Cardiac Surgery Registry</h1>
    <p>Modular multi-centre data-collection instrument for adult and congenital cardiac surgery, under the auspices of the ESCTS. Each patient is identified by Egyptian National ID; selecting a patient's procedures deploys the matching detailed forms and builds one unified record. Data stays on this device until you export the backup JSON file by email to a national coordinator.</p>
-   <span class="badge" id="verbadge">ESCTS · REGISTRY v4.8</span>
+   <span class="badge" id="verbadge">ESCTS · REGISTRY v5.0</span>
   </div>
  </div>
 </header>
@@ -735,15 +734,16 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 <div class="card">
  <h2><span class="n">10</span> Export &amp; send</h2>
  <div class="okbox" id="storagestatus" data-persist="best-effort" style="background:#eef6ef;border-color:#bfe0c6;color:#14532d;margin-bottom:12px">💾 Your 8 operation(s) are saved on this device and <b>reload automatically</b> next time you open this page (browser + backup store, kept on this device (best-effort); no sign-in, works offline). When you close the tab, you'll be <b>reminded to back up</b> if you've added cases since your last JSON export — press <b>Export JSON backup</b> first, then close.</div>
- <p style="font-size:13px;color:var(--mute);margin-bottom:6px">Produce your centre's Excel report (flat data + one sheet per module + summary dashboard), plus a JSON backup the coordinating centre uses for lossless national merging.</p>
+ <p style="font-size:13px;color:var(--mute);margin-bottom:6px">Produce your centre's Excel report (flat data + one sheet per module + summary dashboard), plus a JSON backup the coordinating centre uses for lossless national merging. The national files carry <b>no patient names</b>; separate “with names” exports are for the centre's own internal use.</p>
  <div class="bar">
   <button class="btn" onclick="exportXLSX()">⬇ Export Excel report (.xlsx)</button>
+  <button class="btn alt" onclick="exportPrivateXLSX()">🔒 Internal audit Excel (with names)</button>
   <button class="btn alt" onclick="exportJSON()">⬇ Export JSON backup (for merging)</button>
   <button class="btn alt" onclick="exportPrivateJSON()">🔒 Private backup (with names)</button>
   <button class="btn alt" onclick="exportCSV()">⬇ Export CSV (flat)</button>
   <button class="btn ghost" onclick="clearAll()">Clear all data</button>
  </div>
- <div class="okbox" id="expmsg" style="display:none"></div>
+ <div class="okbox" id="expmsg" style="display: none;">✓ internal audit Excel (with patient names — keep within the centre) downloaded. Your 8 operations remain saved on this device — keep entering more and export again anytime.</div>
  <div class="note-inline">Exporting never erases anything — your operations stay saved on this device (in this browser) until you press <b>Clear all data</b>. You can keep entering more operations and export again later.</div>
 
  <div class="sec" style="margin-top:18px">Backup &amp; restore</div>
@@ -801,7 +801,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <footer>
- <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v4.8 · Research tool, not a substitute for clinical judgement.<br>
+ <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v5.0 · Research tool, not a substitute for clinical judgement.<br>
  Demographics are derived from the Egyptian National ID structure (century · year · month · day · governorate · sex). Data are stored only in this browser until exported. No patient names are collected.
 </footer>
 
@@ -1888,10 +1888,21 @@ var FLAT=[
  ["reexploration_bleeding",function(r){return mflag(r,"reexp");}],["delayed_recovery",function(r){return mflag(r,"delayed");}],["postop_psychosis",function(r){return mflag(r,"psych");}],["new_stroke",function(r){return mflag(r,"stroke");}],["new_renal_failure",function(r){return mflag(r,"renal");}],["prolonged_ventilation",function(r){return mflag(r,"vent");}],["prolonged_vent_reason",function(r){return V(r,"morb.vent_reason");}],["deep_sternal_infection",function(r){return mflag(r,"dswi");}],["new_af",function(r){return mflag(r,"af");}],["mcs_postop",function(r){return mflag(r,"mcs");}],["sepsis",function(r){return mflag(r,"sepsis");}],["return_to_theatre",function(r){return mflag(r,"rtt");}],["outcome_data_complete",function(r){return outcomeComplete(r)?"Yes":"No";}],
  ["ventilation_hours",function(r){return V(r,"res.vent");}],["icu_days",function(r){return V(r,"res.icu");}],["discharge_date",function(r){return V(r,"res.discharge");}],["postop_hospital_days",function(r){return V(r,"res.los");}]
 ];
-function flatMatrix(list){
- var head=FLAT.map(function(c){return c[0];});
+/* private columns for the internal-audit workbook only — never in the coordinator file */
+var FLAT_PRIVATE=[
+ ["patient_name",function(r){return r.priv&&r.priv.name;}],
+ ["hospital_code",function(r){return r.priv&&r.priv.hospital;}],
+ ["hospital_name",function(r){return r.priv?hospByCode(r.priv.hospital)?hospName(hospByCode(r.priv.hospital)):r.priv.hospital:"";}],
+ ["hospital_number",function(r){return r.priv&&r.priv.hospnum;}],
+ ["surgeon_full_name",function(r){return surgeonName(r.surgeon);}],
+ ["case_images_link",function(r){return r.priv&&r.priv.link;}],
+ ["case_notes",function(r){return r.priv&&r.priv.notes;}]
+];
+function flatMatrix(list,includePrivate){
+ var cols=includePrivate?FLAT_PRIVATE.concat(FLAT):FLAT;
+ var head=cols.map(function(c){return c[0];});
  var rows=[head];
- list.forEach(function(r){rows.push(FLAT.map(function(c){var v=c[1](r);return v==null?"":v;}));});
+ list.forEach(function(r){rows.push(cols.map(function(c){var v=c[1](r);return v==null?"":v;}));});
  return rows;
 }
 function summaryMatrix(list,groupLabel){
@@ -2148,16 +2159,59 @@ function makeReport(rid){
  download(new Blob([zip],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),fname);
  var m=$("expmsg"); if(m){m.style.display="block";m.style.color="var(--green)";m.textContent="✓ Operative report created for “"+(r.priv&&r.priv.name?r.priv.name:r.pid)+"”. Open it in Word, or share it from your Files app.";}
 }
-function needXLSX(){if(typeof XLSX==="undefined"){alert("The Excel engine did not load (no internet when the page opened). Use \"Export CSV\" or \"Export JSON\" instead \u2014 both open in Excel.");return false;}return true;}
-function buildWorkbook(list,summaryGroup){
- var wb=XLSX.utils.book_new();
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summaryMatrix(list,summaryGroup)),"Summary");
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(flatMatrix(list)),"All operations");
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(moduleMatrix(list,"valve",valveCols())),"Valve");
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(moduleMatrix(list,"cabg",cabgCols())),"CABG");
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(moduleMatrix(list,"aortic",aoCols())),"Aortic");
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(moduleMatrix(list,"cong",congCols())),"Congenital");
- return wb;
+/* ===== Self-contained XLSX writer (no library, no internet) ===== */
+/* An .xlsx is a ZIP of XML parts — we reuse the same zipStore/__utf8 used for the Word report. */
+function colLetter(n){ var s=""; n++; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function sheetXml(matrix){
+ var rowsXml="";
+ for(var r=0;r<matrix.length;r++){
+  var row=matrix[r]||[], cells="";
+  for(var c=0;c<row.length;c++){
+   var v=row[c], ref=colLetter(c)+(r+1);
+   if(v===null||v===undefined||v===""){ continue; }
+   if(typeof v==="number" && isFinite(v)){
+    cells+="<c r=\""+ref+"\"><v>"+v+"</v></c>";
+   } else {
+    // inline string — safe for any text, no shared-strings table needed
+    cells+="<c r=\""+ref+"\" t=\"inlineStr\"><is><t xml:space=\"preserve\">"+xmlEsc(v)+"</t></is></c>";
+   }
+  }
+  rowsXml+="<row r=\""+(r+1)+"\">"+cells+"</row>";
+ }
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+  '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+  '<sheetData>'+rowsXml+'</sheetData></worksheet>';
+}
+function safeSheetName(n){ return String(n).replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31); }
+function buildXLSX(sheets){ // sheets: [{name, matrix}]
+ var files=[];
+ // content types
+ var overrides=sheets.map(function(s,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';}).join("");
+ files.push({name:"[Content_Types].xml",data:__utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+overrides+'</Types>')});
+ // root rels
+ files.push({name:"_rels/.rels",data:__utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')});
+ // workbook + its rels
+ var sheetTags=sheets.map(function(s,i){return '<sheet name="'+xmlEsc(safeSheetName(s.name))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';}).join("");
+ files.push({name:"xl/workbook.xml",data:__utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheetTags+'</sheets></workbook>')});
+ var wbRels=sheets.map(function(s,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';}).join("");
+ files.push({name:"xl/_rels/workbook.xml.rels",data:__utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+wbRels+'</Relationships>')});
+ // sheets
+ sheets.forEach(function(s,i){ files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:__utf8(sheetXml(s.matrix))}); });
+ return zipStore(files);
+}
+function workbookSheets(list,summaryGroup,includePrivate){
+ return [
+  {name:"Summary",matrix:summaryMatrix(list,summaryGroup)},
+  {name:"All operations",matrix:flatMatrix(list,includePrivate)},
+  {name:"Valve",matrix:moduleMatrix(list,"valve",valveCols())},
+  {name:"CABG",matrix:moduleMatrix(list,"cabg",cabgCols())},
+  {name:"Aortic",matrix:moduleMatrix(list,"aortic",aoCols())},
+  {name:"Congenital",matrix:moduleMatrix(list,"cong",congCols())}
+ ];
+}
+function saveXLSX(list,summaryGroup,fname,includePrivate){
+ var bytes=buildXLSX(workbookSheets(list,summaryGroup,includePrivate));
+ download(new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),fname);
 }
 function afterExport(what){
  persist(); // guarantee the local copy is saved
@@ -2166,10 +2220,13 @@ function afterExport(what){
 }
 function exportXLSX(){
  if(!data.length){alert("No operations entered yet.");return;}
- if(!needXLSX())return;
- var wb=buildWorkbook(data,"Surgeon");
- XLSX.writeFile(wb,"CardiacRegistry_"+safeName()+"_"+new Date().toISOString().slice(0,10)+".xlsx");
+ saveXLSX(data,"Surgeon","CardiacRegistry_"+safeName()+"_"+new Date().toISOString().slice(0,10)+".xlsx");
  afterExport("Excel report");
+}
+function exportPrivateXLSX(){
+ if(!data.length){alert("No operations entered yet.");return;}
+ saveXLSX(data,"Surgeon","CardiacRegistry_AUDIT_with_names_"+safeName()+"_"+new Date().toISOString().slice(0,10)+".xlsx",true);
+ afterExport("internal audit Excel (with patient names — keep within the centre)");
 }
 function csvFrom(rows){return rows.map(function(row){return row.map(function(s){s=String(s==null?"":s);return '"'+s.replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");}
 function exportCSV(){if(!data.length){alert("No operations entered yet.");return;}download(new Blob([csvFrom(flatMatrix(data))],{type:"text/csv;charset=utf-8;"}),"CardiacRegistry_"+safeName()+"_"+new Date().toISOString().slice(0,10)+".csv");afterExport("CSV file");}
@@ -2282,9 +2339,7 @@ function renderMerge(){
 }
 function exportNationalXLSX(){
  if(!merged.length){alert("Load centre files first.");return;}
- if(!needXLSX())return;
- var wb=buildWorkbook(merged,"Centre");
- XLSX.writeFile(wb,"NationalCardiacRegistry_"+new Date().toISOString().slice(0,10)+".xlsx");
+ saveXLSX(merged,"Centre","NationalCardiacRegistry_"+new Date().toISOString().slice(0,10)+".xlsx");
 }
 function exportNationalCSV(){if(!merged.length){alert("Load centre files first.");return;}download(new Blob([csvFrom(flatMatrix(merged))],{type:"text/csv;charset=utf-8;"}),"NationalCardiacRegistry_"+new Date().toISOString().slice(0,10)+".csv");}
 
