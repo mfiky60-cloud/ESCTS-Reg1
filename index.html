@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0054)file:///C:/Users/MT/Downloads/cardiac-registry_48.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>ESCTS — National Cardiac Surgery Registry</title>
 <style>
@@ -57,6 +56,10 @@ details.note[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 .field .sub{display:block;font-size:11px;color:var(--mute);font-weight:400;margin-top:1px}
 .field select,.field input[type=number],.field input[type=text]{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff;max-width:230px}
 .field .narrow{max-width:120px}
+.checks{display:flex;flex-direction:column;gap:5px;max-width:260px;align-items:flex-start}
+.checks label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:400;cursor:pointer}
+.checks input[type=checkbox]{width:15px;height:15px;flex:0 0 auto}
+.field.chkfield{align-items:flex-start}
 .tog{position:relative;width:46px;height:26px;flex:0 0 auto;display:inline-block}
 .tog input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
 .sl{position:absolute;inset:0;background:#cbd5e1;border-radius:26px;transition:.2s;pointer-events:none}
@@ -196,26 +199,26 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="topbar"></div>
  <div class="inner">
   <svg class="escts-logo" viewBox="0 0 74 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESCTS emblem">
-   <circle cx="37" cy="37" r="35" fill="#0d2340" stroke="#c8a02c" stroke-width="2.5"></circle>
-   <circle cx="37" cy="37" r="29.5" fill="none" stroke="rgba(233,199,102,.5)" stroke-width="1"></circle>
-   <path d="M37 52C37 52 20.5 41.5 20.5 30.5C20.5 24.6 24.4 21 28.4 21C32 21 35.4 24.4 37 27C38.6 24.4 42 21 45.6 21C49.6 21 53.5 24.6 53.5 30.5C53.5 41.5 37 52 37 52Z" fill="#fff"></path>
-   <path d="M22 34H30.5L33.4 27L37.2 43L41 30.5L43.6 34H52" fill="none" stroke="#c8a02c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+   <circle cx="37" cy="37" r="35" fill="#0d2340" stroke="#c8a02c" stroke-width="2.5"/>
+   <circle cx="37" cy="37" r="29.5" fill="none" stroke="rgba(233,199,102,.5)" stroke-width="1"/>
+   <path d="M37 52C37 52 20.5 41.5 20.5 30.5C20.5 24.6 24.4 21 28.4 21C32 21 35.4 24.4 37 27C38.6 24.4 42 21 45.6 21C49.6 21 53.5 24.6 53.5 30.5C53.5 41.5 37 52 37 52Z" fill="#fff"/>
+   <path d="M22 34H30.5L33.4 27L37.2 43L41 30.5L43.6 34H52" fill="none" stroke="#c8a02c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
   </svg>
   <div class="brandtext">
    <div class="soc">Egyptian Society of Cardiothoracic Surgery · ESCTS</div>
    <h1>National Cardiac Surgery Registry</h1>
    <p>Modular multi-centre data-collection instrument for adult and congenital cardiac surgery, under the auspices of the ESCTS. Each patient is identified by Egyptian National ID; selecting a patient's procedures deploys the matching detailed forms and builds one unified record. Data stays on this device until you export the backup JSON file by email to a national coordinator.</p>
-   <span class="badge" id="verbadge">ESCTS · REGISTRY v5.0</span>
+   <span class="badge" id="verbadge">ESCTS · REGISTRY v5.1</span>
   </div>
  </div>
 </header>
 
 <div class="modebar">
- <button class="modebtn on" id="mb_entry" onclick="setMode(&#39;entry&#39;)">
+ <button class="modebtn on" id="mb_entry" onclick="setMode('entry')">
   <div class="mt">🏥 Centre — data entry &amp; reporting</div>
   <div class="md">Enter operations, view your centre dashboard, export your Excel report</div>
  </button>
- <button class="modebtn" id="mb_merge" onclick="setMode(&#39;merge&#39;)">
+ <button class="modebtn" id="mb_merge" onclick="setMode('merge')">
   <div class="mt">🗂️ Coordinator — merge centres</div>
   <div class="md">Combine exported files from many centres into one national dataset + dashboard</div>
  </button>
@@ -231,7 +234,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
 <div id="outcomenote" class="outcome-note" style="display:none"></div>
 
-<details class="note" open="">
+<details class="note" open>
 <summary>📋 How this registry works — please read before you start</summary>
 <p><b>Purpose.</b> Build a pooled, multi-centre national record of cardiac surgical activity and outcomes. Each participating centre enters its own consecutive operations here; the coordinating centre later merges every centre's file into one national dataset ready for statistical analysis.</p>
 <ol>
@@ -281,11 +284,11 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  </div>
  <div class="sec">Operating hospitals</div>
  <div class="row">
-  <div class="inp sm"><label>Code</label><input id="h_code" placeholder="e.g. ICC" enterkeyhint="next" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();var n=$(&#39;h_name&#39;);if(n)n.focus();}"></div>
-  <div class="inp"><label>Official hospital name</label><input id="h_name" placeholder="e.g. International Cardiac Centre" enterkeyhint="done" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();addHospital();}"></div>
+  <div class="inp sm"><label>Code</label><input id="h_code" placeholder="e.g. ICC" enterkeyhint="next" onkeydown="if(event.key==='Enter'){event.preventDefault();var n=$('h_name');if(n)n.focus();}"></div>
+  <div class="inp"><label>Official hospital name</label><input id="h_name" placeholder="e.g. International Cardiac Centre" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();addHospital();}"></div>
   <div class="inp sm" style="display:flex;align-items:flex-end"><button type="button" class="btn sm alt" style="width:100%" onclick="addHospital()">＋ Add / update</button></div>
  </div>
- <div id="hospitallist" class="pill-select" style="margin-top:4px"><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editHospital(0)">Wadi — Wadi El-Nil Hospital</span> <span class="del" title="Remove" onclick="delHospital(0)">✕</span></span><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editHospital(1)">Gawy — Air Force Specialized Hospital</span> <span class="del" title="Remove" onclick="delHospital(1)">✕</span></span><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editHospital(2)">ICC — International Cardiac Centre</span> <span class="del" title="Remove" onclick="delHospital(2)">✕</span></span></div>
+ <div id="hospitallist" class="pill-select" style="margin-top:4px"></div>
  <div class="note-inline">Give each hospital a short <b>code</b> and its <b>official name</b> (e.g. ICC → International Cardiac Centre). The code appears in the section 3 list; the official name prints at the top of the operative report. <b>To edit one, click it</b> — it loads into the boxes; change it and press Add / update. Kept on this device only and never sent to the national coordinator.</div>
 </div>
 
@@ -297,7 +300,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="inp sm"><label>Role</label><select id="s_role"><option>Consultant</option><option>Senior specialist</option><option>Specialist / registrar</option><option>Fellow</option></select></div>
   <div class="inp sm" style="display:flex;align-items:flex-end"><button type="button" class="btn sm alt" onclick="addSurgeon()">＋ Add / update</button></div>
  </div>
- <div id="surgeonlist" class="pill-select" style="margin-top:4px"><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editSurgeon(0)">MEF — Prof. Mohamed M. El-Fiky · Consultant</span> <span class="del" title="Remove" onclick="delSurgeon(0)">✕</span></span><span class="filechip editchip"><span class="chiplbl" title="Click to edit" onclick="editSurgeon(1)">KT · Specialist / registrar</span> <span class="del" title="Remove" onclick="delSurgeon(1)">✕</span></span></div>
+ <div id="surgeonlist" class="pill-select" style="margin-top:4px"></div>
  <div class="note-inline">Surgeons are stored on this device only and offered in the “operating surgeon” list below. <b>To add a full name to an existing surgeon, click their chip</b> — it loads into the boxes; fill the name and press Add / update. “Anonymous” is always available.</div>
 </div>
 
@@ -322,7 +325,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
  <div class="sec">Local identification <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— optional, stays on this device</span></div>
  <div class="row">
-  <div class="inp"><label>Hospital</label><select id="priv_hospital"><option value="">— select —</option><option value="Wadi">Wadi — Wadi El-Nil Hospital</option><option value="Gawy">Gawy — Air Force Specialized Hospital</option><option value="ICC">ICC — International Cardiac Centre</option></select></div>
+  <div class="inp"><label>Hospital</label><select id="priv_hospital"><option value="">— select —</option></select></div>
   <div class="inp sm"><label>Hospital number</label><input id="priv_hospnum" placeholder="e.g. 2026/1184"></div>
   <div class="inp"><label>Patient name</label><input id="priv_name" placeholder="for your own identification only"></div>
  </div>
@@ -336,8 +339,8 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="privnote">🔒 These fields are <b>optional</b> and exist only for your own use — to recognise your patients and keep notes and images against a case. They are stored on this device, shown in your records table, and are <b>never included in the Excel export or the JSON backup sent to the national coordinator</b>. Use “Private backup (with names)” in section 10 if you want a personal copy that keeps them.</div>
 
  <div class="row" style="margin-top:8px">
-  <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()" max="2026-07-27"></div>
-  <div class="inp"><label>Operating surgeon</label><select id="op_surgeon"><option value="Anonymous">Anonymous</option><option value="MEF">MEF — Prof. Mohamed M. El-Fiky (Consultant)</option><option value="KT">KT (Specialist / registrar)</option></select></div>
+  <div class="inp sm"><label>Operation date <span class="req">*</span></label><input id="op_date" type="date" oninput="recalcAge()"></div>
+  <div class="inp"><label>Operating surgeon</label><select id="op_surgeon"><option value="Anonymous">Anonymous</option></select></div>
   <div class="inp sm"><label>Operative priority</label>
    <select id="urgency"><option value="Elective">Elective</option><option value="Urgent">Urgent</option><option value="Emergency">Emergency</option><option value="Salvage">Salvage</option></select></div>
  </div>
@@ -354,10 +357,10 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="dchip"><div class="k">Sex</div><div class="v" id="d_sex">—</div></div>
   <div class="dchip"><div class="k">Governorate of birth</div><div class="v" id="d_gov">—</div></div>
  </div>
- <div class="s3lock" id="s3msg" style="display: block;">🔒 Complete the patient &amp; operation details to unlock the rest of the form — still needed: <b>valid National ID, operation date, height, weight</b>.</div>
+ <div class="s3lock" id="s3msg" style="display:none"></div>
 </div>
 
-<div class="card gated locked" id="card_preop">
+<div class="card gated" id="card_preop">
  <h2><span class="n">4</span> Preoperative risk factors &nbsp;<span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— shared · <span class="reqf">red *</span> = required for EuroSCORE II</span></h2>
  <div class="grid2">
   <div>
@@ -380,10 +383,10 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="sec">Cardiac status</div>
    <div class="field"><label class="fl">Clinical presentation <span class="reqf">*</span><span class="sub">angina / infarct status at surgery</span></label><select id="p_presentation"><option value="">— select —</option><option>Asymptomatic / stable</option><option>Stable angina (CCS 1–3)</option><option>CCS class 4 angina</option><option>Unstable angina</option><option>NSTEMI</option><option>STEMI</option><option>Silent ischaemia</option></select></div>
    <div class="field"><label class="fl">Ejection fraction (%) <span class="reqf">*</span><span class="sub">10–90 — category filled automatically</span></label><input type="number" min="10" max="90" step="1" class="narrow" id="p_ef_num" placeholder="e.g. 55" oninput="efChange()"></div>
-   <div class="field"><label class="fl">LV function (ejection fraction) <span class="reqf">*</span><span class="sub">read from the figure above</span></label><select id="p_ef" disabled=""><option value="">— enter EF above —</option><option value="Good">Good (&gt; 50%)</option><option value="Fair">Fair (31–50%)</option><option value="Poor">Poor (21–30%)</option><option value="Very poor">Very poor (≤ 20%)</option></select></div>
+   <div class="field"><label class="fl">LV function (ejection fraction) <span class="reqf">*</span><span class="sub">read from the figure above</span></label><select id="p_ef" disabled><option value="">— enter EF above —</option><option value="Good">Good (&gt; 50%)</option><option value="Fair">Fair (31–50%)</option><option value="Poor">Poor (21–30%)</option><option value="Very poor">Very poor (&le; 20%)</option></select></div>
    <div class="field"><label class="fl">RV function <span class="reqf">*</span><span class="sub">by TAPSE</span></label><select id="p_rv"><option value="">— select —</option><option value="Normal">Normal (TAPSE &gt; 17 mm)</option><option value="Mild">Mildly impaired (TAPSE 14–16 mm)</option><option value="Moderate">Moderately impaired (TAPSE 10–13 mm)</option><option value="Severe">Severely impaired (TAPSE &lt; 10 mm)</option></select></div>
    <div class="field"><label class="fl">NYHA class <span class="reqf">*</span></label><select id="p_nyha"><option value="">— select —</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select></div>
-   <div class="field"><label class="fl">Recent MI (≤ 90 days) <span class="reqf">*</span></label><span class="yn"><label><input type="radio" name="p_mi" id="p_mi_yes" value="yes">Yes</label><label><input type="radio" name="p_mi" id="p_mi_no" value="no">No</label></span></div>
+   <div class="field"><label class="fl">Recent MI (&le; 90 days) <span class="reqf">*</span></label><span class="yn"><label><input type="radio" name="p_mi" id="p_mi_yes" value="yes">Yes</label><label><input type="radio" name="p_mi" id="p_mi_no" value="no">No</label></span></div>
    <div class="field"><label class="fl">Previous stent(s) — PCI <span class="reqf">*</span></label><span class="yn"><label><input type="radio" name="p_stent" id="p_stent_yes" value="yes">Yes</label><label><input type="radio" name="p_stent" id="p_stent_no" value="no">No</label></span></div>
    <div class="field"><label class="fl">Previous cardiac surgery (redo) <span class="reqf">*</span></label><span class="yn"><label><input type="radio" name="p_redo" id="p_redo_yes" value="yes">Yes</label><label><input type="radio" name="p_redo" id="p_redo_no" value="no">No</label></span></div>
    <div class="field"><label class="fl">Active infective endocarditis <span class="reqf">*</span></label><span class="yn"><label><input type="radio" name="p_endoc" id="p_endoc_yes" value="yes">Yes</label><label><input type="radio" name="p_endoc" id="p_endoc_no" value="no">No</label></span></div>
@@ -397,16 +400,16 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  <div class="s3lock" id="s4msg" style="display:none"></div>
 </div>
 
-<div class="card gated gated2 locked" id="card_proc">
+<div class="card gated gated2" id="card_proc">
  <h2><span class="n">5</span> Procedures performed &nbsp;<span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— tick all that apply; forms appear below</span></h2>
  <div class="procgrid">
-  <label class="pchk" data-c="valve"><input type="checkbox" id="use_valve" onchange="toggleModule(&#39;valve&#39;)">
+  <label class="pchk" data-c="valve"><input type="checkbox" id="use_valve" onchange="toggleModule('valve')">
    <span class="box"><span class="ic">🫀</span><span class="t">Valve surgery</span><span class="d">Aortic · mitral · tricuspid · pulmonary — repair or replacement</span></span></label>
-  <label class="pchk" data-c="cabg"><input type="checkbox" id="use_cabg" onchange="toggleModule(&#39;cabg&#39;)">
+  <label class="pchk" data-c="cabg"><input type="checkbox" id="use_cabg" onchange="toggleModule('cabg')">
    <span class="box"><span class="ic">🩸</span><span class="t">CABG</span><span class="d">On-pump / off-pump coronary artery bypass grafting</span></span></label>
-  <label class="pchk" data-c="aortic"><input type="checkbox" id="use_aortic" onchange="toggleModule(&#39;aortic&#39;)">
+  <label class="pchk" data-c="aortic"><input type="checkbox" id="use_aortic" onchange="toggleModule('aortic')">
    <span class="box"><span class="ic">🧬</span><span class="t">Major aortic</span><span class="d">Root · ascending · arch · descending · dissection</span></span></label>
-  <label class="pchk" data-c="cong"><input type="checkbox" id="use_cong" onchange="toggleModule(&#39;cong&#39;)">
+  <label class="pchk" data-c="cong"><input type="checkbox" id="use_cong" onchange="toggleModule('cong')">
    <span class="box"><span class="ic">👶</span><span class="t">Congenital</span><span class="d">ASD · VSD · TOF · AVSD · palliation and more</span></span></label>
  </div>
  <div class="sec">Surgical approach</div>
@@ -425,7 +428,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <!-- VALVE MODULE -->
-<div class="module valve hidden gated gated2 locked" id="mod_valve">
+<div class="module valve hidden gated gated2" id="mod_valve">
  <div class="mh">🫀 VALVE SURGERY — detailed</div>
  <div class="mb">
   <div class="note-inline" style="margin-bottom:10px">For each valve, set the intervention. Leave as “Not operated” for valves you did not touch. Prosthesis and repair details appear according to your choice.</div>
@@ -435,7 +438,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="subcard">
     <h4>Aortic valve</h4>
     <div class="field"><label class="fl">Intervention</label>
-     <select id="v_ao_int" onchange="valveRefresh(&#39;ao&#39;)"><option value="None">Not operated</option><option value="Replacement">Replacement</option><option value="Repair">Repair / valve-sparing</option></select></div>
+     <select id="v_ao_int" onchange="valveRefresh('ao')"><option value="None">Not operated</option><option value="Replacement">Replacement</option><option value="Repair">Repair / valve-sparing</option></select></div>
     <div class="v_ao_detail hidden">
      <div class="field"><label class="fl">Predominant lesion</label><select id="v_ao_lesion"><option value="">— select —</option><option value="Stenosis">Stenosis</option><option value="Regurgitation">Regurgitation</option><option value="Mixed">Mixed</option></select></div>
      <div class="field"><label class="fl">Aetiology</label><select id="v_ao_aet"><option value="">— select —</option><option>Rheumatic</option><option>Degenerative / calcific</option><option>Bicuspid (congenital)</option><option>Infective endocarditis (active)</option><option>Infective endocarditis (healed)</option><option>Prosthetic dysfunction</option><option>Other</option></select></div>
@@ -455,7 +458,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="subcard">
     <h4>Mitral valve</h4>
     <div class="field"><label class="fl">Intervention</label>
-     <select id="v_mi_int" onchange="valveRefresh(&#39;mi&#39;)"><option value="None">Not operated</option><option value="Replacement">Replacement</option><option value="Repair">Repair</option></select></div>
+     <select id="v_mi_int" onchange="valveRefresh('mi')"><option value="None">Not operated</option><option value="Replacement">Replacement</option><option value="Repair">Repair</option></select></div>
     <div class="v_mi_detail hidden">
      <div class="field"><label class="fl">Predominant lesion</label><select id="v_mi_lesion"><option value="">— select —</option><option value="Stenosis">Stenosis</option><option value="Regurgitation">Regurgitation</option><option value="Mixed">Mixed</option></select></div>
      <div class="field"><label class="fl">Aetiology</label><select id="v_mi_aet"><option value="">— select —</option><option>Rheumatic</option><option>Degenerative / myxomatous</option><option>Ischaemic (functional)</option><option>Infective endocarditis (active)</option><option>Infective endocarditis (healed)</option><option>Prosthetic dysfunction</option><option>Other</option></select></div>
@@ -478,7 +481,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="subcard">
     <h4>Tricuspid valve</h4>
     <div class="field"><label class="fl">Intervention</label>
-     <select id="v_tr_int" onchange="valveRefresh(&#39;tr&#39;)"><option value="None">Not operated</option><option value="Repair">Repair / annuloplasty</option><option value="Replacement">Replacement</option></select></div>
+     <select id="v_tr_int" onchange="valveRefresh('tr')"><option value="None">Not operated</option><option value="Repair">Repair / annuloplasty</option><option value="Replacement">Replacement</option></select></div>
     <div class="v_tr_detail hidden">
      <div class="field"><label class="fl">Aetiology</label><select id="v_tr_aet"><option value="">— select —</option><option>Functional (annular dilatation)</option><option>Rheumatic</option><option>Infective endocarditis</option><option>Ebstein / congenital</option><option>Other</option></select></div>
      <div class="v_tr_rep hidden">
@@ -497,7 +500,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    <div class="subcard">
     <h4>Pulmonary valve</h4>
     <div class="field"><label class="fl">Intervention</label>
-     <select id="v_pu_int" onchange="valveRefresh(&#39;pu&#39;)"><option value="None">Not operated</option><option value="Replacement">Replacement / conduit</option><option value="Repair">Repair / valvotomy</option></select></div>
+     <select id="v_pu_int" onchange="valveRefresh('pu')"><option value="None">Not operated</option><option value="Replacement">Replacement / conduit</option><option value="Repair">Repair / valvotomy</option></select></div>
     <div class="v_pu_detail hidden">
      <div class="field"><label class="fl">Aetiology</label><select id="v_pu_aet"><option value="">— select —</option><option>Congenital</option><option>Post-repair (e.g. TOF)</option><option>Infective endocarditis</option><option>Other</option></select></div>
      <div class="field"><label class="fl">Conduit / prosthesis</label><select id="v_pu_pros"><option value="">— select —</option><option>Homograft</option><option>Bioprosthetic</option><option>Valved conduit</option><option>Repair only</option></select></div>
@@ -517,7 +520,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <!-- CABG MODULE -->
-<div class="module cabg hidden gated gated2 locked" id="mod_cabg">
+<div class="module cabg hidden gated gated2" id="mod_cabg">
  <div class="mh">🩸 CORONARY ARTERY BYPASS GRAFTING</div>
  <div class="mb">
   <div class="note-inline" style="margin-bottom:10px">Clinical presentation (angina / infarct) is recorded once in the preoperative section above. Set the number of distal anastomoses — one graft form opens per anastomosis.</div>
@@ -546,7 +549,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <!-- AORTIC MODULE -->
-<div class="module aortic hidden gated gated2 locked" id="mod_aortic">
+<div class="module aortic hidden gated gated2" id="mod_aortic">
  <div class="mh">🧬 MAJOR AORTIC SURGERY</div>
  <div class="mb">
   <div class="grid2">
@@ -570,34 +573,95 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <!-- CONGENITAL MODULE -->
-<div class="module cong hidden gated gated2 locked" id="mod_cong">
+<div class="module cong hidden gated gated2" id="mod_cong">
  <div class="mh">👶 CONGENITAL CARDIAC SURGERY</div>
  <div class="mb">
   <div class="warnbox" id="cong_agewarn" style="display:none">This patient's age suggests an adult; confirm this is an adult congenital (GUCH) case.</div>
   <div class="grid2">
    <div>
-    <div class="sec">Defect</div>
-    <div class="field"><label class="fl">Primary defect</label><select id="cg_defect"><option>ASD — secundum</option><option>ASD — primum</option><option>ASD — sinus venosus</option><option>VSD — perimembranous</option><option>VSD — muscular</option><option>AVSD — partial</option><option>AVSD — complete</option><option>Tetralogy of Fallot</option><option>Transposition (TGA)</option><option>PDA</option><option>Coarctation of aorta</option><option>TAPVC / PAPVC</option><option>Truncus arteriosus</option><option>Single ventricle physiology</option><option>Ebstein anomaly</option><option>Pulmonary atresia</option><option>Other</option></select></div>
-    <div class="field"><label class="fl">Additional / associated lesions</label><input type="text" id="cg_assoc" placeholder="e.g. PFO, small VSD, PDA"></div>
-    <div class="field"><label class="fl">Age category<span class="sub">calculated from age at operation</span></label><span id="cg_agegrp_disp" style="font-weight:700;color:var(--cong)">— (enter DOB &amp; op date)</span><input type="hidden" id="cg_agegrp" value=""></div>
-    <div class="field"><label class="fl">Genetic syndrome</label><input type="text" id="cg_syndrome" placeholder="e.g. Down, DiGeorge, none"></div>
+    <div class="sec">Birth history</div>
+    <div class="field"><label class="fl">Age category<span class="sub">calculated from age at operation</span></label><span id="cg_agegrp_disp" style="font-weight:700;color:var(--cong)">—</span><input type="hidden" id="cg_agegrp"></div>
+    <div class="field"><label class="fl">Premature (&lt;37 weeks)</label><label class="tog"><input type="checkbox" id="cg_premature" onchange="congPremToggle()"><span class="sl"></span></label></div>
+    <div class="field" id="cg_gestwrap" style="display:none"><label class="fl">Gestational age (weeks)</label><input type="number" min="22" max="42" step="1" class="narrow" id="cg_gest" placeholder="e.g. 34"></div>
+    <div class="field"><label class="fl">Weight at surgery (kg)<span class="sub">flag if &lt; 2.5 kg</span></label><input type="number" min="0.5" max="150" step="0.1" class="narrow" id="cg_weight" placeholder="e.g. 3.2"></div>
+    <div class="field"><label class="fl">Length / height (cm)<span class="sub">optional</span></label><input type="number" min="20" max="200" step="0.5" class="narrow" id="cg_height" placeholder="optional"></div>
+
+    <div class="sec">Prenatal &amp; prior history</div>
+    <div class="field"><label class="fl">Prenatal (fetal) diagnosis</label><select id="cg_prenatal"><option value="">— select —</option><option>Yes</option><option>No</option><option>Unknown</option></select></div>
+    <div class="field"><label class="fl">Prior cardiac surgery</label><label class="tog"><input type="checkbox" id="cg_priorsurg"><span class="sl"></span></label></div>
+    <div class="field"><label class="fl">Prior catheter intervention</label><label class="tog"><input type="checkbox" id="cg_priorcath"><span class="sl"></span></label></div>
+
+    <div class="sec">Genetic syndrome &amp; non-cardiac anomaly</div>
+    <div class="field"><label class="fl">Genetic / chromosomal syndrome</label>
+     <div class="checks" id="cg_syndromes">
+      <label><input type="checkbox" id="cgsynd_1" name="cg_synd" value="Down (trisomy 21)">Down (trisomy 21)</label>
+      <label><input type="checkbox" id="cgsynd_2" name="cg_synd" value="DiGeorge / 22q11">DiGeorge / 22q11</label>
+      <label><input type="checkbox" id="cgsynd_3" name="cg_synd" value="Turner (45XO)">Turner (45XO)</label>
+      <label><input type="checkbox" id="cgsynd_4" name="cg_synd" value="Heterotaxy">Heterotaxy</label>
+      <label><input type="checkbox" id="cgsynd_5" name="cg_synd" value="CHARGE">CHARGE</label>
+      <label><input type="checkbox" id="cgsynd_6" name="cg_synd" value="Other">Other</label>
+     </div>
+    </div>
+    <div class="field"><label class="fl">Major non-cardiac anomaly</label><input type="text" id="cg_noncardiac" placeholder="e.g. intestinal malrotation — or leave blank"></div>
+
+    <div class="sec">Preoperative status</div>
+    <div class="field"><label class="fl">Preoperative risk factors</label>
+     <div class="checks" id="cg_preop">
+      <label><input type="checkbox" id="cgpre_1" name="cg_pre" value="Mechanical ventilation">Mechanical ventilation</label>
+      <label><input type="checkbox" id="cgpre_2" name="cg_pre" value="ECMO / mechanical support">ECMO / mechanical support</label>
+      <label><input type="checkbox" id="cgpre_3" name="cg_pre" value="Shock / low output">Shock / low output</label>
+      <label><input type="checkbox" id="cgpre_4" name="cg_pre" value="Prostaglandin (PGE) dependence">Prostaglandin (PGE) dependence</label>
+      <label><input type="checkbox" id="cgpre_5" name="cg_pre" value="Renal failure / dialysis">Renal failure / dialysis</label>
+      <label><input type="checkbox" id="cgpre_6" name="cg_pre" value="Sepsis">Sepsis</label>
+      <label><input type="checkbox" id="cgpre_7" name="cg_pre" value="Necrotising enterocolitis">Necrotising enterocolitis</label>
+     </div>
+    </div>
    </div>
    <div>
+    <div class="sec">Diagnosis</div>
+    <div class="field"><label class="fl">Primary cardiac diagnosis<span class="sub">IPCCC-mapped</span></label><select id="cg_defect" onchange="congStatAuto()"><option>ASD — secundum</option><option>ASD — primum</option><option>ASD — sinus venosus</option><option>VSD — perimembranous</option><option>VSD — muscular</option><option>AVSD — partial</option><option>AVSD — complete</option><option>Tetralogy of Fallot</option><option>Transposition (TGA)</option><option>PDA</option><option>Coarctation of aorta</option><option>TAPVC / PAPVC</option><option>Truncus arteriosus</option><option>Interrupted aortic arch</option><option>HLHS</option><option>Single ventricle physiology</option><option>Pulmonary atresia</option><option>Tricuspid atresia</option><option>Ebstein anomaly</option><option>Other</option></select></div>
+    <div class="field"><label class="fl">Physiology</label><select id="cg_physio"><option value="">— select —</option><option>Biventricular</option><option>Single ventricle</option></select></div>
+    <div class="field"><label class="fl">Additional / associated lesions</label><input type="text" id="cg_assoc" placeholder="e.g. PFO, small VSD, PDA"></div>
+
     <div class="sec">Procedure</div>
     <div class="field"><label class="fl">Repair strategy</label><select id="cg_strategy"><option>Primary complete repair</option><option>Staged repair</option><option>Palliation</option><option>Re-operation / revision</option></select></div>
-    <div class="field"><label class="fl">Procedure detail</label><select id="cg_proc"><option>Patch / device closure</option><option>Primary suture closure</option><option>Intracardiac repair (e.g. TOF, TAPVC)</option><option>Arterial switch</option><option>Rastelli / conduit</option><option>Systemic-to-PA shunt (BT)</option><option>Pulmonary artery band</option><option>Bidirectional Glenn</option><option>Fontan completion</option><option>Coarctation repair</option><option>Norwood</option><option>Other</option></select></div>
-    <div class="field"><label class="fl">Surgical complexity (STAT category)</label><select id="cg_stat"><option value="">— select —</option><option>STAT 1</option><option>STAT 2</option><option>STAT 3</option><option>STAT 4</option><option>STAT 5</option></select></div>
-    <div class="field"><label class="fl">Previous palliation</label><label class="tog"><input type="checkbox" id="cg_prevpall"><span class="sl"></span></label></div>
+    <div class="field"><label class="fl">Primary procedure<span class="sub">IPCCC-mapped</span></label><select id="cg_proc" onchange="congStatAuto()"><option>VSD closure</option><option>ASD closure</option><option>AVSD repair</option><option>Tetralogy of Fallot repair</option><option>Arterial switch</option><option>Rastelli / conduit</option><option>Coarctation repair</option><option>PDA ligation</option><option>Systemic-to-PA shunt (BT)</option><option>Pulmonary artery band</option><option>Norwood (stage 1)</option><option>Bidirectional Glenn (stage 2)</option><option>Fontan completion (stage 3)</option><option>Patch / device closure</option><option>Primary suture closure</option><option>Intracardiac repair (other)</option><option>Other</option></select></div>
+    <div class="field"><label class="fl">Intent</label><select id="cg_intent"><option value="">— select —</option><option>Repair</option><option>Palliation</option></select></div>
+    <div class="field"><label class="fl">Single-ventricle pathway stage</label><select id="cg_svstage"><option value="">N/A</option><option>Stage 1 (Norwood / shunt)</option><option>Stage 2 (Glenn)</option><option>Stage 3 (Fontan)</option></select></div>
+    <div class="field"><label class="fl">Cardiopulmonary bypass used</label><label class="tog"><input type="checkbox" id="cg_cpb"><span class="sl"></span></label></div>
+    <div class="field"><label class="fl">Complexity (STAT category)<span class="sub">auto from procedure — override if needed</span></label><select id="cg_stat" onchange="cgStatManual=true"><option value="">— select —</option><option>STAT 1</option><option>STAT 2</option><option>STAT 3</option><option>STAT 4</option><option>STAT 5</option></select></div>
+
+    <div class="sec">Operative detail</div>
+    <div class="field"><label class="fl">Circulatory arrest (DHCA) used</label><label class="tog"><input type="checkbox" id="cg_dhca" onchange="congDhcaToggle()"><span class="sl"></span></label></div>
+    <div class="field" id="cg_dhcawrap" style="display:none"><label class="fl">Circulatory arrest time (min)</label><input type="number" min="0" max="180" step="1" class="narrow" id="cg_dhca_min" placeholder="e.g. 28"></div>
     <div class="field"><label class="fl">Delayed sternal closure</label><label class="tog"><input type="checkbox" id="cg_delayed"><span class="sl"></span></label></div>
+    <div class="field"><label class="fl">Previous palliation</label><label class="tog"><input type="checkbox" id="cg_prevpall"><span class="sl"></span></label></div>
+
+    <div class="sec">Postoperative complications<span class="sub">congenital-specific</span></div>
+    <div class="field"><label class="fl">Complications</label>
+     <div class="checks" id="cg_complics">
+      <label><input type="checkbox" id="cgcx_1" name="cg_cx" value="Postoperative ECMO">Postoperative ECMO</label>
+      <label><input type="checkbox" id="cgcx_2" name="cg_cx" value="Unplanned reoperation">Unplanned reoperation</label>
+      <label><input type="checkbox" id="cgcx_3" name="cg_cx" value="Reintervention (cath/surgical)">Reintervention (cath/surgical)</label>
+      <label><input type="checkbox" id="cgcx_4" name="cg_cx" value="Diaphragmatic paralysis">Diaphragmatic paralysis</label>
+      <label><input type="checkbox" id="cgcx_5" name="cg_cx" value="Chylothorax">Chylothorax</label>
+      <label><input type="checkbox" id="cgcx_6" name="cg_cx" value="Arrhythmia needing pacing">Arrhythmia needing pacing</label>
+      <label><input type="checkbox" id="cgcx_7" name="cg_cx" value="Cerebral infarction / ICH">Cerebral infarction / ICH</label>
+      <label><input type="checkbox" id="cgcx_8" name="cg_cx" value="Necrotising enterocolitis">Necrotising enterocolitis</label>
+      <label><input type="checkbox" id="cgcx_9" name="cg_cx" value="Acute kidney injury">Acute kidney injury</label>
+      <label><input type="checkbox" id="cgcx_10" name="cg_cx" value="Bloodstream infection / sepsis">Bloodstream infection / sepsis</label>
+      <label><input type="checkbox" id="cgcx_11" name="cg_cx" value="Surgical-site infection">Surgical-site infection</label>
+     </div>
+    </div>
    </div>
   </div>
  </div>
 </div>
 
-<div class="card gated gated2 locked" id="card_bypass">
+<div class="card gated gated2" id="card_bypass">
  <h2><span class="n">6</span> Bypass data &nbsp;<span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— required for on-pump cases · all fields mandatory</span></h2>
  <div class="s3lock" id="offpumpnote" style="display:none">This is an off-pump (beating-heart) case, as set in section 5 — no bypass data required. Proceed to the outcome section.</div>
- <div id="bypassbody" style="display: none;">
+ <div id="bypassbody">
   <div class="sec">Cannulation</div>
   <div class="grid3">
    <div class="field"><label class="fl">Arterial cannulation site <span class="reqf">*</span></label><select id="o_art_cann"><option value="">— select —</option><option>Central (aorta)</option><option>Subclavian / axillary</option><option>Femoral</option><option>Other</option></select></div>
@@ -637,26 +701,26 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
  </div>
 </div>
 
-<div class="card gated gated2 locked" id="card_outcome">
+<div class="card gated gated2" id="card_outcome">
  <h2><span class="n">7</span> Outcome &amp; morbidity <span class="req">*</span></h2>
  <div class="sec" style="margin-top:0;border-top:none;padding-top:0">Predicted operative mortality</div>
  <div class="scoregrid">
   <div class="scorebox euro">
    <div class="k">EuroSCORE II</div>
    <div class="v" id="euro_val">—</div>
-   <div class="s" id="euro_band" style="color: var(--mute);">enter age, sex &amp; EuroSCORE fields</div>
+   <div class="s" id="euro_band"></div>
   </div>
-  <div class="scorebox nss" id="nss_box" style="opacity: 0.5;">
+  <div class="scorebox nss" id="nss_box">
    <div class="k">Egyptian valve scoring system</div>
    <div class="v" id="nss_val">—</div>
-   <div class="s" id="nss_band" style="color: var(--mute);">valve surgery only</div>
+   <div class="s" id="nss_band"></div>
    <div class="devnote">⚠ Egyptian valve scoring system is still under development — shown for prospective validation only, not for clinical decisions.</div>
   </div>
  </div>
  <div class="row">
   <div class="inp sm"><label>Status <span class="req">*</span></label><select id="oc_status" onchange="statusToggle()"><option value="">— select —</option><option value="Alive">Alive</option><option value="Died">Died (in-hospital / ≤30 days)</option><option value="DOT">Died on table (failed to come off bypass)</option></select></div>
-  <div class="inp sm" id="oc_timingwrap" style="display: none;"><label>Death timing</label><select id="oc_timing"><option value="">—</option><option value="In-hospital">In-hospital (same admission)</option><option value="Within 30 days">Within 30 days</option><option value="Both">Both</option></select></div>
-  <div class="inp" id="oc_causewrap" style="display: none;"><label>Main cause of death</label><select id="oc_cause"><option value="">—</option><option>Cardiac / low cardiac output</option><option>Bleeding / tamponade</option><option>Multi-organ failure / sepsis</option><option>Neurological / stroke</option><option>Respiratory failure</option><option>Renal failure</option><option>Sudden / arrhythmia</option><option>Other</option></select></div>
+  <div class="inp sm" id="oc_timingwrap"><label>Death timing</label><select id="oc_timing"><option value="">—</option><option value="In-hospital">In-hospital (same admission)</option><option value="Within 30 days">Within 30 days</option><option value="Both">Both</option></select></div>
+  <div class="inp" id="oc_causewrap"><label>Main cause of death</label><select id="oc_cause"><option value="">—</option><option>Cardiac / low cardiac output</option><option>Bleeding / tamponade</option><option>Multi-organ failure / sepsis</option><option>Neurological / stroke</option><option>Respiratory failure</option><option>Renal failure</option><option>Sudden / arrhythmia</option><option>Other</option></select></div>
  </div>
  <div class="s3lock" id="s7msg" style="display:none"></div>
  <div class="note-inline">You may <b>save</b> as soon as you record the status (<b>Alive</b>, <b>Died</b>, or <b>Died on table</b>). Any outcome fields left blank are fine — the record will be flagged <b>“complete file”</b> next to it in the records table (section 8) until every field here is filled.</div>
@@ -683,11 +747,11 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <div class="field"><label class="fl">Ventilation (hours)</label><input type="number" min="0" max="2000" class="narrow" id="r_vent" placeholder="e.g. 8"></div>
   <div class="field"><label class="fl">ICU stay (days)</label><input type="number" min="0" max="365" step="0.5" class="narrow" id="r_icu" placeholder="e.g. 2"></div>
   <div class="field"><label class="fl">Date of discharge<span class="sub">postoperative stay calculated</span></label><input type="date" id="r_discharge" oninput="losCalc()"></div>
-  <div class="field"><label class="fl">Postoperative hospital stay (days)<span class="sub">discharge date − operation date</span></label><span id="d_los" style="font-weight:700;color:var(--navy)">—</span><input type="hidden" id="r_los" value=""></div>
+  <div class="field"><label class="fl">Postoperative hospital stay (days)<span class="sub">discharge date − operation date</span></label><span id="d_los" style="font-weight:700;color:var(--navy)">—</span><input type="hidden" id="r_los"></div>
  </div>
 </div>
 
-<div class="card gated gated2 locked" id="card_save" style="border-color:#cfe0d6;background:#fbfefc">
+<div class="card gated gated2" id="card_save" style="border-color:#cfe0d6;background:#fbfefc">
  <div class="bar" style="margin-top:0">
   <button class="btn green" id="savebtn" onclick="savePatient()">＋ Save operation to registry</button>
   <button class="btn ghost" onclick="clearForm()">Clear form</button>
@@ -696,7 +760,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <div class="card">
- <h2><span class="n">8</span> Collected operations — <span class="count" id="count">8</span></h2>
+ <h2><span class="n">8</span> Collected operations — <span class="count" id="count">0</span></h2>
  <div class="row" style="margin-bottom:8px">
   <div class="inp" style="flex:1 1 100%"><label>Search by patient name, National ID, hospital number or date of birth</label>
    <div style="display:flex;gap:8px;align-items:center">
@@ -705,35 +769,35 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
    </div>
   </div>
  </div>
- <div class="tablewrap" id="tblwrap" style="max-height: 427px;"><table id="tbl"><thead><tr>
+ <div class="tablewrap" id="tblwrap"><table id="tbl"><thead><tr>
    <th class="l">ID</th><th>Age</th><th>Sex</th><th>Date</th><th>Surgeon</th><th class="l">Procedures</th><th>Outcome</th><th>Cause</th><th></th>
- </tr></thead><tbody id="tbody"><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrvwxfhn1amb&#39;)"><span style="text-decoration:underline dotted">25704202101463</span><div class="privname">Salwa Barakat</div><div class="privnum">136154400</div></td><td>69</td><td>F</td><td>2026-07-22</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrvwxfhn1amb&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳5d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrvwxfhn1amb&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrsonrk7wg35&#39;)"><span style="text-decoration:underline dotted">26109070100631</span><div class="privname">Hisham El-Guindy</div><div class="privnum">136092500</div></td><td>64</td><td>M</td><td>2026-07-19</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrsonrk7wg35&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳8d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrsonrk7wg35&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrbn9af78jr&#39;)"><span style="text-decoration:underline dotted">26907100201414</span><div class="privname">Mohamed Kadeil</div><div class="privnum">262533</div></td><td>57</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrbn9af78jr&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrbn9af78jr&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrrccoa5monx&#39;)"><span style="text-decoration:underline dotted">29109091802292</span><div class="privname">Taha Khameis</div><div class="privnum">261779</div><div class="casebadges"><a class="casebadge" href="https://1drv.ms/f/c/7a7a51df449d5bfa/IgALWKyjb1GRTIFL_LcBaARgAX9S-dmjJEGmJWFkyYR2zRo" target="_blank" rel="noopener" title="Open the case images" onclick="event.stopPropagation()">📎 images</a><span class="casebadge notes" title="Endocarditis on a stent deployed 3 months prior causing mycotic aneurysm">📝 notes</span></div></td><td>34</td><td>M</td><td>2026-07-16</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrrccoa5monx&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳11d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrrccoa5monx&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrm0r5ajrlpc&#39;)"><span style="text-decoration:underline dotted">27302110101536</span><div class="privname">Ashraf Mousa</div><div class="privnum">8923300</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>53</td><td>M</td><td>2026-07-15</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrm0r5ajrlpc&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳12d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrm0r5ajrlpc&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrkd7pmckgg6&#39;)"><span style="text-decoration:underline dotted">135800100</span><div class="privname">Hany Abdul Razek</div><div class="privnum">135800100</div><div class="casebadges"><span class="casebadge notes" title="This patient had abnormal origin of the RCA from the left cusp near the commissar between the left and Right coronary cusps.">📝 notes</span></div></td><td>55</td><td>M</td><td>2026-07-14</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrkd7pmckgg6&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳13d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrkd7pmckgg6&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrhmwgb07hcq&#39;)"><span style="text-decoration:underline dotted">26706281601995</span><div class="privname">Mahmoud Mohamed</div><div class="privnum">202637181</div></td><td>59</td><td>M</td><td>2026-07-12</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <span class="incomplete-badge" title="Outcome section not fully filled — open this record and complete it">⚠ complete file</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrhmwgb07hcq&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳15d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrhmwgb07hcq&#39;)">✕</button></td></tr><tr><td class="l" style="cursor:pointer" title="Click to edit" onclick="editRecord(&#39;Rmrbru5exztze&#39;)"><span style="text-decoration:underline dotted">27702091602527</span><div class="privname">Mona Barakat</div><div class="privnum">136064600</div></td><td>49</td><td>F</td><td>2026-07-05</td><td>MEF</td><td class="l"><span class="tag cabg">CABG</span> <button class="reportbtn" title="Generate a Word operative report for this patient" onclick="event.stopPropagation();makeReport(&#39;Rmrbru5exztze&#39;)">📄 report</button></td><td style="color:#2a7d46;font-weight:700">Alive <span style="color:#d9822b">⏳22d</span></td><td>—</td><td><button class="del" onclick="delRecord(&#39;Rmrbru5exztze&#39;)">✕</button></td></tr></tbody></table></div>
+ </tr></thead><tbody id="tbody"></tbody></table></div>
  <div class="warnbox">⚠ Before exporting: make sure every patient is at least 30 days past surgery, and that anyone who died within 30 days has been updated. Click any ID to edit its record; still-inside-30-days operations are flagged ⏳.</div>
 </div>
 
 <div class="card">
  <h2><span class="n">9</span> Centre dashboard <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)">— live</span></h2>
- <div class="kpi" id="kpis"><div class="kbox"><div class="k">Operations</div><div class="v">8</div><div class="s"></div></div><div class="kbox"><div class="k">Unique patients</div><div class="v">8</div><div class="s"></div></div><div class="kbox"><div class="k">Deaths</div><div class="v">0</div><div class="s">in-hosp / 30-day</div></div><div class="kbox"><div class="k">Mortality</div><div class="v">0.0%</div><div class="s">overall</div></div><div class="kbox"><div class="k">Surgeons</div><div class="v">1</div><div class="s">active</div></div></div>
+ <div class="kpi" id="kpis"></div>
  <div class="grid2" style="margin-top:16px">
   <div>
    <div class="sec">Operations by procedure (per patient)</div>
-   <div id="dash_proc"><div class="barrow"><div class="lab">CABG</div><div class="track"><div class="fill" style="width:100%;background:var(--cabg)">8</div></div><div class="val"></div></div></div>
+   <div id="dash_proc"></div>
   </div>
   <div>
    <div class="sec">Mortality by procedure (per patient)</div>
-   <div id="dash_mort"><div class="barrow"><div class="lab">CABG</div><div class="track"><div class="fill" style="width:2%;background:var(--cabg)"></div></div><div class="val">0.0%  (n=8)</div></div></div>
+   <div id="dash_mort"></div>
   </div>
  </div>
  <div class="sec">Operations by procedure, per surgeon</div>
- <div class="surglegend" id="surglegend"><span class="leg"><i style="background:var(--cabg)"></i>CABG</span></div>
- <div class="stackwrap" id="surg_proc"><div class="sbar"><div class="sbar-lab" title="MEF">MEF</div><div class="sbar-track"><div class="seg" style="width:100%;background:var(--cabg)" title="CABG: 8">8</div></div><div class="sbar-val">8 ops</div></div></div>
+ <div class="surglegend" id="surglegend"></div>
+ <div class="stackwrap" id="surg_proc"></div>
  <div class="sec" style="margin-top:18px">Mortality by procedure, per surgeon</div>
- <div class="stackwrap" id="surg_mort"><div class="sbar"><div class="sbar-lab" title="MEF">MEF</div><div class="sbar-track"></div><div class="sbar-val">0.0%  (0/8)</div></div></div>
+ <div class="stackwrap" id="surg_mort"></div>
 </div>
 
 <div class="card">
  <h2><span class="n">10</span> Export &amp; send</h2>
- <div class="okbox" id="storagestatus" data-persist="best-effort" style="background:#eef6ef;border-color:#bfe0c6;color:#14532d;margin-bottom:12px">💾 Your 8 operation(s) are saved on this device and <b>reload automatically</b> next time you open this page (browser + backup store, kept on this device (best-effort); no sign-in, works offline). When you close the tab, you'll be <b>reminded to back up</b> if you've added cases since your last JSON export — press <b>Export JSON backup</b> first, then close.</div>
+ <div class="okbox" id="storagestatus" data-persist="best-effort" style="background:#eef6ef;border-color:#bfe0c6;color:#14532d;margin-bottom:12px">💾 Auto-save is on.</div>
  <p style="font-size:13px;color:var(--mute);margin-bottom:6px">Produce your centre's Excel report (flat data + one sheet per module + summary dashboard), plus a JSON backup the coordinating centre uses for lossless national merging. The national files carry <b>no patient names</b>; separate “with names” exports are for the centre's own internal use.</p>
  <div class="bar">
   <button class="btn" onclick="exportXLSX()">⬇ Export Excel report (.xlsx)</button>
@@ -743,13 +807,13 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
   <button class="btn alt" onclick="exportCSV()">⬇ Export CSV (flat)</button>
   <button class="btn ghost" onclick="clearAll()">Clear all data</button>
  </div>
- <div class="okbox" id="expmsg" style="display: none;">✓ internal audit Excel (with patient names — keep within the centre) downloaded. Your 8 operations remain saved on this device — keep entering more and export again anytime.</div>
+ <div class="okbox" id="expmsg" style="display:none"></div>
  <div class="note-inline">Exporting never erases anything — your operations stay saved on this device (in this browser) until you press <b>Clear all data</b>. You can keep entering more operations and export again later.</div>
 
  <div class="sec" style="margin-top:18px">Backup &amp; restore</div>
  <p style="font-size:13px;color:var(--mute);margin-bottom:6px">The <b>JSON backup</b> above is a complete, lossless copy of every operation. Keep it safe (OneDrive / Google Drive / USB). To bring your data back — after clearing the browser, or on a new laptop — load that JSON file here.</p>
  <div class="bar">
-  <button class="btn alt" onclick="document.getElementById(&#39;restorefile&#39;).click()">⤴ Restore from JSON backup…</button>
+  <button class="btn alt" onclick="document.getElementById('restorefile').click()">⤴ Restore from JSON backup…</button>
   <input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(this.files)">
  </div>
  <div class="okbox" id="restoremsg" style="display:none"></div>
@@ -759,7 +823,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
 <!-- ================= COORDINATOR / MERGE MODE ================= -->
 <div id="mode_merge" class="hidden">
- <details class="note" open="">
+ <details class="note" open>
   <summary>🗂️ Coordinator — pool centre files into one national dataset</summary>
   <p>Collect the <b>JSON backup files</b> that each centre exported (monthly or annually) and drop them all here. The tool combines every operation into a single national dataset, de-duplicates records that share the same National ID and operation date, and builds a national summary dashboard. You can then export one master Excel workbook ready for SPSS, R, or Stata.</p>
   <div class="imp"><b>De-duplication key:</b> National ID + operation date. If the same operation is submitted by two centres or in two periods, only the most complete copy is kept. Records without a National ID (paediatric study codes) are matched on centre code + study code + date.</div>
@@ -767,12 +831,12 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 
  <div class="card">
   <h2><span class="n">1</span> Load centre files</h2>
-  <div class="dropzone" id="dropzone" onclick="document.getElementById(&#39;mergefiles&#39;).click()">
+  <div class="dropzone" id="dropzone" onclick="document.getElementById('mergefiles').click()">
    <div style="font-size:34px">📥</div>
    <div style="font-weight:700;margin-top:6px">Drop centre JSON files here, or click to browse</div>
    <div class="note-inline">Accepts the JSON backups exported by the centre tool. You can add files from many centres and periods.</div>
   </div>
-  <input type="file" id="mergefiles" accept=".json,application/json" multiple="" class="hidden" onchange="onMergeFiles(this.files)">
+  <input type="file" id="mergefiles" accept=".json,application/json" multiple class="hidden" onchange="onMergeFiles(this.files)">
   <div id="loadedfiles" style="margin-top:12px"></div>
   <div class="bar"><button class="btn ghost sm" onclick="clearMerge()">Clear loaded files</button></div>
  </div>
@@ -801,7 +865,7 @@ footer{margin-top:20px;font-size:11.5px;color:var(--mute);text-align:center;line
 </div>
 
 <footer>
- <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v5.0 · Research tool, not a substitute for clinical judgement.<br>
+ <b style="color:var(--brand)">Egyptian Society of Cardiothoracic Surgery (ESCTS)</b> — National Cardiac Surgery Registry · MENA multi-centre data-collection instrument · Registry v5.1 · Research tool, not a substitute for clinical judgement.<br>
  Demographics are derived from the Egyptian National ID structure (century · year · month · day · governorate · sex). Data are stored only in this browser until exported. No patient names are collected.
 </footer>
 
@@ -867,6 +931,28 @@ function gnum(id){var v=gv(id);return v===""?"":v;}
 function gc(id){var e=$(id);return !!(e&&e.checked);}
 function gr(name){var e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:"";}
 function gyn(name){return gr(name)==="yes";}
+function gchecks(name){var out=[];document.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(e){out.push(e.value);});return out;}
+/* ---- congenital: birth/DHCA toggles ---- */
+function congPremToggle(){var w=$("cg_gestwrap");if(w)w.style.display=gc("cg_premature")?"":"none";}
+function congDhcaToggle(){var w=$("cg_dhcawrap");if(w)w.style.display=gc("cg_dhca")?"":"none";}
+/* ---- congenital: STAT category auto-derivation from procedure ----
+   Procedure-based mapping to STS-EACTS (STAT) Mortality Category 1–5.
+   Representative assignments; surgeon can override the select. */
+var CG_STAT_BY_PROC={
+ "ASD closure":"STAT 1","VSD closure":"STAT 1","PDA ligation":"STAT 1",
+ "Coarctation repair":"STAT 2","Patch / device closure":"STAT 1","Primary suture closure":"STAT 1",
+ "Tetralogy of Fallot repair":"STAT 2","AVSD repair":"STAT 3","Pulmonary artery band":"STAT 2",
+ "Systemic-to-PA shunt (BT)":"STAT 3","Rastelli / conduit":"STAT 3","Bidirectional Glenn (stage 2)":"STAT 3",
+ "Fontan completion (stage 3)":"STAT 3","Arterial switch":"STAT 4","Norwood (stage 1)":"STAT 5",
+ "Intracardiac repair (other)":"STAT 3","Other":""
+};
+var cgStatManual=false;
+function congStatAuto(){
+ var sel=$("cg_stat");if(!sel)return;
+ if(cgStatManual)return;
+ var proc=gv("cg_proc");var s=CG_STAT_BY_PROC[proc];
+ if(s!==undefined&&s!=="")sel.value=s;
+}
 var renalManual=false;
 function yn(b){return b?"Yes":"No";}
 function esc(s){return String(s==null?"":s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
@@ -1542,6 +1628,7 @@ function restoreForm(raw){
  // build dynamic graft controls first so they can be populated
  if("cb_ngrafts" in raw && $("cb_ngrafts")){$("cb_ngrafts").value=raw["cb_ngrafts"];renderGrafts();}
  renalManual=true; // restoring a saved record: keep its stored renal category
+ cgStatManual=true; // keep stored STAT category, don't auto-overwrite
  entryControls().forEach(function(el){
   if(!(el.id in raw))return;
   if(el.type==="checkbox"||el.type==="radio")el.checked=!!raw[el.id]; else el.value=raw[el.id];
@@ -1550,6 +1637,7 @@ function restoreForm(raw){
  onIdType(); onNid();
  ["valve","cabg","aortic","cong"].forEach(function(k){toggleModule(k);});
  ["ao","mi","tr","pu"].forEach(valveRefresh); pumpChange(); statusToggle(); cvaToggle(); losCalc(); computeArterial();
+ congPremToggle(); congDhcaToggle();
  refreshDerived();
 }
 
@@ -1620,8 +1708,14 @@ function collect(){
    proc:gv("ao_proc"),arch:gv("ao_arch")};
  }
  if(r.procs.cong){
-  r.cong={defect:gv("cg_defect"),assoc:gv("cg_assoc"),agegrp:gv("cg_agegrp"),syndrome:gv("cg_syndrome"),
-   strategy:gv("cg_strategy"),proc:gv("cg_proc"),stat:gv("cg_stat"),prevpall:gc("cg_prevpall"),delayed:gc("cg_delayed")};
+  r.cong={defect:gv("cg_defect"),physio:gv("cg_physio"),assoc:gv("cg_assoc"),agegrp:gv("cg_agegrp"),
+   premature:gc("cg_premature"),gest:gnum("cg_gest"),weight:gnum("cg_weight"),height:gnum("cg_height"),
+   prenatal:gv("cg_prenatal"),priorsurg:gc("cg_priorsurg"),priorcath:gc("cg_priorcath"),
+   syndromes:gchecks("cg_synd"),noncardiac:gv("cg_noncardiac"),preop:gchecks("cg_pre"),
+   strategy:gv("cg_strategy"),proc:gv("cg_proc"),intent:gv("cg_intent"),svstage:gv("cg_svstage"),
+   cpb:gc("cg_cpb"),stat:gv("cg_stat"),dhca:gc("cg_dhca"),dhca_min:gnum("cg_dhca_min"),
+   delayed:gc("cg_delayed"),prevpall:gc("cg_prevpall"),complics:gchecks("cg_cx"),
+   syndrome:gchecks("cg_synd").join("; ")};
  }
  return r;
 }
@@ -1750,7 +1844,7 @@ function editRecord(rid){
 }
 function clearAll(){if(confirm("Delete all "+data.length+" operations from this device?")){data=[];dataDirty=false;unsavedCount=0;updateReminder();persist();renderTable();renderDash();}}
 function clearForm(keepMsg){
- editRid=null; $("savebtn").textContent="＋ Save operation to registry"; clearMiss(); renalManual=false;
+ editRid=null; $("savebtn").textContent="＋ Save operation to registry"; clearMiss(); renalManual=false; cgStatManual=false;
  $("nid").value=""; $("scode").value=""; $("dob_manual").value=""; $("op_date").value="";
  entryControls().forEach(function(el){
   if(el.type==="checkbox"){el.checked=false;}
@@ -1764,6 +1858,7 @@ function clearForm(keepMsg){
  $("dupbanner").classList.add("hidden");
  ["valve","cabg","aortic","cong"].forEach(function(k){toggleModule(k);});
  ["ao","mi","tr","pu"].forEach(valveRefresh); pumpChange(); statusToggle(); cvaToggle(); efChange(); losCalc(); onIdType(); onNid();
+ congPremToggle(); congDhcaToggle();
  if(!keepMsg)$("msg").textContent="";
 }
 
@@ -1932,7 +2027,25 @@ function moduleMatrix(list,proc,cols){
 function valveCols(){return [["aortic",function(r){return V(r,"valve.ao.int");}],["aortic_aet",function(r){return V(r,"valve.ao.aet");}],["aortic_pros",function(r){return V(r,"valve.ao.pros");}],["aortic_model",function(r){return V(r,"valve.ao.prosmodel");}],["aortic_size",function(r){return V(r,"valve.ao.size");}],["mitral",function(r){return V(r,"valve.mi.int");}],["mitral_aet",function(r){return V(r,"valve.mi.aet");}],["mitral_pros",function(r){return V(r,"valve.mi.pros");}],["mitral_size",function(r){return V(r,"valve.mi.size");}],["mitral_ring",function(r){return V(r,"valve.mi.ring");}],["mitral_ring_size",function(r){return V(r,"valve.mi.ringsize");}],["tricuspid",function(r){return V(r,"valve.tr.int");}],["pulmonary",function(r){return V(r,"valve.pu.int");}],["maze",function(r){return V(r,"valve.maze");}]];}
 function cabgCols(){return [["technique",function(r){return V(r,"cabg.tech");}],["vessels_affected",function(r){return V(r,"cabg.vessels");}],["n_grafts",function(r){return V(r,"cabg.ngrafts");}],["grafts_detail",function(r){return graftSummary(r);}],["lima_used",function(r){return V(r,"cabg.lima");}],["radial_used",function(r){return V(r,"cabg.radial");}],["total_arterial",function(r){return V(r,"cabg.arterial");}],["left_main",function(r){return V(r,"cabg.lm");}],["complete_revasc",function(r){return V(r,"cabg.complete");}]];}
 function aoCols(){return [["pathology",function(r){return V(r,"aortic.path");}],["root_proc",function(r){return V(r,"aortic.proc");}],["arch_proc",function(r){return V(r,"aortic.arch");}],["circ_arrest_needed",function(r){return V(r,"op.arrest_needed");}],["cerebral_perfusion",function(r){return V(r,"op.cerebral");}],["arrest_min",function(r){return V(r,"op.arrest_min");}]];}
-function congCols(){return [["defect",function(r){return V(r,"cong.defect");}],["age_group",function(r){return V(r,"cong.agegrp");}],["strategy",function(r){return V(r,"cong.strategy");}],["procedure",function(r){return V(r,"cong.proc");}],["stat",function(r){return V(r,"cong.stat");}]];}
+function congCols(){return [
+ ["defect",function(r){return V(r,"cong.defect");}],
+ ["physiology",function(r){return V(r,"cong.physio");}],
+ ["age_group",function(r){return V(r,"cong.agegrp");}],
+ ["premature",function(r){return V(r,"cong.premature")===true?"Yes":(r&&r.cong&&r.cong.premature===false?"No":"");}],
+ ["gestational_wks",function(r){return V(r,"cong.gest");}],
+ ["weight_kg",function(r){return V(r,"cong.weight");}],
+ ["prenatal_dx",function(r){return V(r,"cong.prenatal");}],
+ ["syndromes",function(r){var s=r&&r.cong&&r.cong.syndromes;return s&&s.join?s.join("; "):V(r,"cong.syndrome");}],
+ ["noncardiac_anomaly",function(r){return V(r,"cong.noncardiac");}],
+ ["preop_factors",function(r){var s=r&&r.cong&&r.cong.preop;return s&&s.join?s.join("; "):"";}],
+ ["strategy",function(r){return V(r,"cong.strategy");}],
+ ["procedure",function(r){return V(r,"cong.proc");}],
+ ["intent",function(r){return V(r,"cong.intent");}],
+ ["sv_stage",function(r){return V(r,"cong.svstage");}],
+ ["stat",function(r){return V(r,"cong.stat");}],
+ ["dhca_min",function(r){return V(r,"cong.dhca_min");}],
+ ["complications",function(r){var s=r&&r.cong&&r.cong.complics;return s&&s.join?s.join("; "):"";}]
+];}
 
 /* ================= exports ================= */
 function safeName(){return (gv("c_name")||"centre").replace(/[^a-z0-9]+/gi,"_");}
@@ -2089,9 +2202,16 @@ function reportBody(r){
  }
  // congenital
  if(r.procs&&r.procs.cong&&r.cong){
-  b.push(wField("Primary defect",r.cong.defect));
+  b.push(wField("Primary diagnosis",r.cong.defect));
+  if(r.cong.physio)b.push(wField("Physiology",r.cong.physio));
   b.push(wField("Repair strategy",r.cong.strategy));
-  b.push(wField("Procedure detail",r.cong.proc));
+  b.push(wField("Primary procedure",r.cong.proc));
+  if(r.cong.stat)b.push(wField("Complexity",r.cong.stat));
+  if(r.cong.svstage)b.push(wField("Single-ventricle stage",r.cong.svstage));
+  var cgsy=r.cong.syndromes&&r.cong.syndromes.join?r.cong.syndromes.join(", "):r.cong.syndrome;
+  if(cgsy)b.push(wField("Genetic syndrome",cgsy));
+  if(r.cong.weight)b.push(wField("Weight at surgery",r.cong.weight+" kg"));
+  if(r.cong.dhca&&r.cong.dhca_min)b.push(wField("Circulatory arrest",r.cong.dhca_min+" min"));
  }
 
  // bypass
@@ -2386,5 +2506,4 @@ function exportNationalCSV(){if(!merged.length){alert("Load centre files first."
  });
 })();
 </script>
-
 </body></html>
